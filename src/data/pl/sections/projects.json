@@ -1,0 +1,64 @@
+{
+  "title": "Realizacje",
+  "description": "Obiekt, zakres i to, co zostało po nas: uporządkowana rozdzielnica, opisane obwody i protokół.",
+  "link": {
+    "label": "Wszystkie realizacje",
+    "href": "/work/"
+  },
+  "typeLabel": "Obiekt",
+  "scopeLabel": "Zakres",
+  "prevLabel": "Poprzednia realizacja",
+  "nextLabel": "Następna realizacja",
+  "items": [
+    {
+      "title": "Nowa instalacja w domu",
+      "type": "Dom jednorodzinny, Wrocław Krzyki",
+      "scope": "Obwody, rozdzielnica, pomiary",
+      "image": {
+        "src": "/images/volta/project-home.webp",
+        "alt": "Uporządkowana rozdzielnica w domu jednorodzinnym",
+        "placeholder": "Zamknięta rozdzielnica w jasnym wnętrzu domu."
+      }
+    },
+    {
+      "title": "Lokal usługowy po remoncie",
+      "type": "Mała firma, Wrocław Śródmieście",
+      "scope": "Oświetlenie, osobne obwody stanowisk",
+      "image": {
+        "src": "/images/volta/project-business.webp",
+        "alt": "Lokal usługowy z nowym oświetleniem",
+        "placeholder": "Uporządkowany lokal z nowym oświetleniem."
+      }
+    },
+    {
+      "title": "Fotowoltaika z magazynem",
+      "type": "Dom jednorodzinny, Oleśnica",
+      "scope": "Dobór, montaż, konfiguracja magazynu",
+      "image": {
+        "src": "/images/volta/project-energy.webp",
+        "alt": "Dom z panelami fotowoltaicznymi i magazynem energii",
+        "placeholder": "Dom z panelami widziany z ogrodu."
+      }
+    },
+    {
+      "title": "Ładowarka przy domu",
+      "type": "Dom z garażem, Długołęka",
+      "scope": "Zasilanie, zabezpieczenia, montaż",
+      "image": {
+        "src": "/images/volta/service-ev.webp",
+        "alt": "Ładowarka samochodu elektrycznego przy domu",
+        "placeholder": "Ładowarka EV na ścianie przy podjeździe."
+      }
+    },
+    {
+      "title": "Magazyn energii w kotłowni",
+      "type": "Dom jednorodzinny, Kobierzyce",
+      "scope": "Montaż, połączenie z PV, odbiór",
+      "image": {
+        "src": "/images/volta/service-storage.webp",
+        "alt": "Magazyn energii w pomieszczeniu technicznym",
+        "placeholder": "Magazyn energii w czystym pomieszczeniu technicznym."
+      }
+    }
+  ]
+}

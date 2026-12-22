@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Instalacje elektryczne dla domu i firmy | Volta Instalacje",
+    "description": "Instalacje, modernizacje, przeglądy i pomiary elektryczne we Wrocławiu. Ustal zakres prac dla swojego budynku i planowanego użytkowania."
+  },
+  "label": "Instalacje i pomiary",
+  "tagline": "Domy, remonty i lokale firmowe",
+  "title": "Instalacje elektryczne dopasowane do sposobu korzystania z budynku.",
+  "lead": "Od nowego obwodu po pełną modernizację i przegląd instalacji. Zaczynamy od poznania budynku, planów oraz obecnego układu.",
+  "sections": [
+    {
+      "heading": "Instalacje domowe i prace remontowe",
+      "body": "Planujemy obwody, gniazda, punkty oświetleniowe i rozdzielnicę w nowym domu lub podczas remontu. Przed pracami analizujemy dostępne plany, rozmawiamy o rozmieszczeniu urządzeń i uzgadniamy kolejność robót z innymi ekipami. Zakres opisuje, co obejmuje zlecenie i jak będzie przebiegać."
+    },
+    {
+      "heading": "Instalacje w biurach i małych firmach",
+      "body": "W biurach, sklepach i lokalach usługowych planujemy zasilanie i oświetlenie z uwzględnieniem urządzeń, stanowisk, stref dla klientów oraz godzin działania. Oględziny pomagają sprawdzić istniejące obwody, dostęp i ewentualne przerwy w pracy lokalu. Przed rozpoczęciem uzgadniamy zakres i plan."
+    },
+    {
+      "heading": "Częste pytania o pomiary i uprawnienia SEP",
+      "body": "Krótkie odpowiedzi przed pierwszą rozmową.",
+      "questions": [
+        {
+          "question": "Kiedy potrzebny jest przegląd instalacji?",
+          "answer": "To zależy od rodzaju prac, budynku i obowiązujących wymagań."
+        },
+        {
+          "question": "Czy elektryk ma kwalifikacje SEP do tego zakresu?",
+          "answer": "Przed zleceniem potwierdzamy kwalifikacje osoby odpowiednie do zadania."
+        },
+        {
+          "question": "Czy otrzymam protokół?",
+          "answer": "Uzgadniamy wymagane pomiary i dokumentację w zakresie prac."
+        },
+        {
+          "question": "Ile kosztuje usługa i ile trwa?",
+          "answer": "Cenę i termin potwierdzamy po poznaniu budynku oraz zakresu."
+        },
+        {
+          "question": "Jak wygląda gwarancja?",
+          "answer": "Jej warunki zapisujemy przed rozpoczęciem prac."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-installations.webp",
+    "alt": "Elektryk pracujący przy instalacji domowej"
+  },
+  "cta": {
+    "label": "Zapytaj o instalację",
+    "href": "/contact/"
+  }
+}

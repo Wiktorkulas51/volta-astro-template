@@ -1,0 +1,34 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import PageHero from '@components/ui/molecules/PageHero.astro';
+import ContentRows from '@components/ui/molecules/ContentRows.astro';
+import TeamSection from '@components/ui/sections/TeamSection.astro';
+import CtaPanel from '@components/ui/sections/CtaPanel.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { aboutPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
+  <PageHero
+    variant="banner"
+    title={aboutPage.title}
+    pageLabel={aboutPage.label}
+    description={aboutPage.lead}
+    primaryAction={aboutPage.cta}
+    image={{ src: aboutPage.heroImage?.src, alt: aboutPage.heroImage?.alt ?? '' }}
+    imagePosition="50% 12%"
+    imagePlaceholder="Photo slot, 21:9. The team at work with a client, calm area on the left for the title."
+    imageNote={aboutPage.heroImage?.note}
+  />
+  <Section class="v-tone-page v-rails v-section v-section--rows">
+    <Container>
+      <ContentRows sections={aboutPage.sections} />
+    </Container>
+  </Section>
+  {aboutPage.team && <TeamSection team={aboutPage.team} />}
+  <CtaPanel />
+</Layout>

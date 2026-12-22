@@ -1,0 +1,24 @@
+{
+  "title": "What our customers say.",
+  "rating": {
+    "score": "4.9",
+    "label": "average customer rating on Google"
+  },
+  "items": [
+    {
+      "quote": "The team took time to understand how we use the house and explained the proposed changes in plain language.",
+      "author": "Anna, Wrocław Krzyki",
+      "role": "Detached house, rewiring"
+    },
+    {
+      "quote": "We knew what was included and what would happen next before work started. The handover was easy to follow.",
+      "author": "Marek, Oleśnica",
+      "role": "Solar with energy storage"
+    },
+    {
+      "quote": "The installation was planned around the renovation, so the different stages fitted together neatly.",
+      "author": "Accounting office, Wrocław",
+      "role": "Commercial unit, installation upgrade"
+    }
+  ]
+}

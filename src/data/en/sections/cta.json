@@ -1,0 +1,14 @@
+{
+  "title": "Planning electrical work? Let’s talk it through.",
+  "description": "Tell us about the property, your plans and what matters most. We will shape the scope and agree next steps before work begins.",
+  "cta": {
+    "label": "Discuss your project",
+    "href": "/contact/"
+  },
+  "pointsTitle": "To start, we only need",
+  "points": [
+    "Type of building and town",
+    "What you want done or what is not working",
+    "Preferred date"
+  ]
+}

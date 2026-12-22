@@ -1,0 +1,94 @@
+{
+  "title": "Jeden plan dla instalacji, od których zależy Twój budynek.",
+  "description": "Od podstawowych prac elektrycznych po energię odnawialną i automatykę. Poznaj obszary, które możemy wspólnie zaplanować.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Instalacje elektryczne w domu",
+      "description": "Zaplanuj obwody, gniazda, oświetlenie i rozdzielnicę w nowym domu lub podczas remontu.",
+      "href": "/services/electrical-installations/",
+      "image": {
+        "src": "/images/volta/service-installations.webp",
+        "alt": "Instalacje elektryczne w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom w budowie lub remoncie"
+    },
+    {
+      "title": "Przeglądy i pomiary",
+      "description": "Umów kontrolę, potrzebne pomiary i czytelną dokumentację instalacji.",
+      "href": "/services/electrical-installations/",
+      "image": {
+        "src": "/images/volta/service-inspections.webp",
+        "alt": "Przeglądy i pomiary w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom, mieszkanie, lokal przed odbiorem"
+    },
+    {
+      "title": "Fotowoltaika",
+      "description": "Dobierz instalację do zużycia energii, dachu i dostępnej mocy przyłączeniowej.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-solar.webp",
+        "alt": "Fotowoltaika w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom z dachem lub gruntem pod panele"
+    },
+    {
+      "title": "Magazyny energii",
+      "description": "Dopasuj magazyn do instalacji, profilu zużycia i planowanej fotowoltaiki.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-storage.webp",
+        "alt": "Magazyny energii w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom z PV albo planem na PV"
+    },
+    {
+      "title": "Ładowanie samochodu EV",
+      "description": "Zaplanuj wygodne ładowanie w domu, z odpowiednim zasilaniem i zabezpieczeniami.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-ev.webp",
+        "alt": "Ładowanie samochodu EV w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom z garażem, mała firma z flotą"
+    },
+    {
+      "title": "Smart home",
+      "description": "Połącz oświetlenie, rolety i wybrane urządzenia w intuicyjny system sterowania.",
+      "href": "/services/smart-home-and-emergency/",
+      "image": {
+        "src": "/images/volta/service-smart-home.webp",
+        "alt": "Smart home w domu lub lokalu firmowym",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Dom, w którym planujesz remont"
+    },
+    {
+      "title": "Pogotowie elektryczne",
+      "description": "Opisz usterkę, a ustalimy bezpieczne kroki, dostępność i możliwy czas reakcji.",
+      "href": "/services/smart-home-and-emergency/",
+      "image": {
+        "src": "/images/volta/about-workshop.webp",
+        "alt": "Narzędzia, przewody i miernik przygotowane do wyjazdu do usterki",
+        "placeholder": "Prace elektryczne w domu lub firmie."
+      },
+      "audience": "Każdy budynek z nagłą usterką",
+      "urgent": true
+    }
+  ],
+  "columns": {
+    "service": "Usługa",
+    "audience": "Dla kogo",
+    "scope": "Co obejmuje",
+    "more": "Szczegóły"
+  }
+}

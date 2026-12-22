@@ -1,0 +1,26 @@
+{
+  "title": "Common questions before we talk",
+  "description": "Quick answers about quotes, measurements, grants and faults. If your question is not here, call or write.",
+  "items": [
+    {
+      "question": "How do I prepare for a quote?",
+      "answer": "The type of building, the town, a description of the work and a preferred date are enough. A floor plan or design helps at the site visit."
+    },
+    {
+      "question": "Do you carry out measurements?",
+      "answer": "Yes, within the scope agreed before work starts. Required measurements and the report depend on the type of work and the qualifications of the person doing it."
+    },
+    {
+      "question": "Can you help check funding options?",
+      "answer": "We help you understand the technical requirements. Programme rules change, so check the current terms with the programme organiser."
+    },
+    {
+      "question": "How do I get in touch about a fault?",
+      "answer": "Call and give us your town and the symptoms. We will tell you whether and when we can come. In case of danger to life, call 112."
+    }
+  ],
+  "cta": {
+    "label": "Ask about your project",
+    "href": "/contact/"
+  }
+}

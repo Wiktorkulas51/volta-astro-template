@@ -1,0 +1,8 @@
+{
+  "title": "Cookie settings",
+  "description": "This site stores only the essential browser setting that remembers your choice. We do not use analytics or advertising.",
+  "acceptLabel": "Accept essential cookies",
+  "essentialLabel": "Essential only",
+  "settingsLabel": "Cookie settings",
+  "privacyHref": "/privacy-policy/"
+}

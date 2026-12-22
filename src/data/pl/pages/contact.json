@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Kontakt Volta Instalacje | Omówmy prace elektryczne",
+    "description": "Opowiedz o instalacji, projekcie energetycznym lub usterce. Zadzwoń pod +48 71 346 58 20 albo napisz na biuro@volta-elektryk.pl."
+  },
+  "label": "Kontakt",
+  "tagline": "Opowiedz, co planujesz",
+  "title": "Porozmawiajmy o pracach, które planujesz.",
+  "lead": "Opisz budynek, zakres, który rozważasz, i ważne terminy. Dobra rozmowa na początku pozwala ustalić oględziny i dalsze kroki.",
+  "sections": [
+    {
+      "heading": "Co warto napisać na początku",
+      "body": "Podaj, czy chodzi o dom czy lokal firmowy, co już jest zainstalowane i jaki efekt chcesz osiągnąć. Przy usterce opisz objawy i od kiedy występują. Nie podawaj w wiadomości danych wrażliwych."
+    },
+    {
+      "heading": "Kolejny krok",
+      "body": "Omawiamy zakres, w razie potrzeby umawiamy oględziny i potwierdzamy osobę wykonującą prace, termin oraz cenę. Odpowiadamy w dni robocze."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-inspections.webp",
+    "alt": "Elektryk sprawdza miernikiem zabezpieczoną rozdzielnicę"
+  },
+  "contactCard": {
+    "title": "Dane kontaktowe",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny pracy",
+    "address": "Adres"
+  }
+}

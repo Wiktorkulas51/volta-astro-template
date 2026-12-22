@@ -1,0 +1,97 @@
+{
+  "about": "Instalacje elektryczne, pomiary i fotowoltaika dla domów i małych firm we Wrocławiu i okolicach od 2012 roku.",
+  "contactTitle": "Kontakt Volta Instalacje",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Stworzone przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Usługi, informacje o firmie i kontakt",
+    "legalDocs": "Prywatność, warunki i cookies"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        {
+          "label": "Instalacje i pomiary",
+          "href": "/services/electrical-installations/"
+        },
+        {
+          "label": "Fotowoltaika, magazyny i EV",
+          "href": "/services/solar-and-storage/"
+        },
+        {
+          "label": "Smart home i pogotowie",
+          "href": "/services/smart-home-and-emergency/"
+        }
+      ]
+    },
+    {
+      "title": "Firma",
+      "links": [
+        {
+          "label": "O firmie",
+          "href": "/about/"
+        },
+        {
+          "label": "Realizacje",
+          "href": "/work/"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Informacje",
+      "links": [
+        {
+          "label": "Polityka prywatności",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Regulamin",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Polityka prywatności",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Regulamin",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Planujesz prace elektryczne?",
+    "description": "Opowiedz o instalacji, remoncie lub projekcie energetycznym.",
+    "placeholder": "Dane kontaktowe znajdziesz na stronie kontaktu",
+    "consent": "Odpowiadamy na wiadomości w dni robocze."
+  },
+  "promo": {
+    "tagline": "Instalacje elektryczne i systemy energii",
+    "title": "Ustal szczegóły przed rozpoczęciem prac.",
+    "description": "Instalacje, pomiary, fotowoltaika, magazyny energii i ładowanie auta dopasowane do budynku.",
+    "ctaLabel": "Porozmawiajmy o projekcie",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/volta/about-workshop.webp",
+    "imageAlt": "Warsztat Volta Instalacje"
+  }
+}

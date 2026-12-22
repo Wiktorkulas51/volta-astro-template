@@ -1,0 +1,209 @@
+---
+// Why: protokół pomiarów to wyróżnik Volty („od planu do protokołu”), więc dostaje całą szerokość:
+// zdjęcie ekipy w dwóch kolumnach siatki i arkusz protokołu w dwóch kolejnych, jak dokument położony obok pracy.
+// Z flagą fed do prawego górnego rogu arkusza dochodzi przewód z sekcji procesu (CircuitProcess feeds), więc obwód
+// kończy się na dokumencie. Wtedy sekcja nie ma własnego tytułu: ostatni krok procesu już zapowiada protokół,
+// a drugi duży nagłówek powtarzał tę samą obietnicę.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+interface Props {
+  fed?: boolean;
+}
+
+const { fed = false } = Astro.props;
+const { proof } = getContent(getLocale(Astro));
+const report = proof.report;
+---
+
+<section class:list={['vproto v-tone-page v-rails v-section', fed && 'vproto--fed']} aria-labelledby={fed ? undefined : 'vproto-title'} aria-label={fed ? report?.title : undefined}>
+  <div class="ui-container">
+    {!fed && (
+      <header class="v-plate vproto__head">
+        <h2 id="vproto-title" class="v-h2">{proof.title}</h2>
+        <div class="v-plate__row">
+          <p class="v-lead v-muted">{proof.description}</p>
+        </div>
+      </header>
+    )}
+
+    <div class="vproto__body">
+      <figure class="vproto__photo">
+        <img src={proof.image.src} alt={proof.image.alt} width="1536" height="1024" loading="lazy" decoding="async" />
+      </figure>
+
+      {report && (
+        <article class="vproto__sheet" aria-label={report.title}>
+          {report.label && <p class="vproto__doc">{report.label}</p>}
+          <header class="vproto__sheet-head">
+            <span class="vproto__sheet-icon"><VoltGlyph name="report" /></span>
+            <div>
+              <h3 class="v-h3">{report.title}</h3>
+              <p class="vproto__meta">{report.meta}</p>
+            </div>
+          </header>
+          <ol class="vproto__rows">
+            {report.rows.map((row, index) => (
+              <li class="vproto__row" style={`--row: ${index}`}>
+                <span class="vproto__row-label">{row.label}</span>
+                <span class="vproto__row-value"><VoltGlyph name="check" />{row.value}</span>
+              </li>
+            ))}
+          </ol>
+          <footer class="vproto__foot">
+            <p>{report.footnote}</p>
+          </footer>
+        </article>
+      )}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .vproto__head { margin-bottom: 0; }
+
+  /* Arkusz kończy sekcję, a kolejna sekcja ma inny ton, więc pod nim nie zostaje pusty pas siatki. */
+  .vproto.v-section { padding-bottom: 0; }
+  .vproto__body {
+    display: grid;
+    border-top: 1px solid var(--v-line);
+  }
+  .vproto__head + .vproto__body { border-top: 0; }
+  /* Pod procesem arkusz zaczyna się od razu: linia nad arkuszem zastępuje odstęp i drugą kreskę sekcji. */
+  .vproto.vproto--fed,
+  .v-tone-page.v-section + .v-tone-page.v-section.vproto--fed { --v-pad-top: 0px; border-top: 0; }
+  .vproto__photo {
+    margin: 0;
+    padding: var(--v-cell-pad);
+  }
+  .vproto__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 16rem;
+    object-fit: cover;
+    border-radius: var(--ui-radius-md);
+  }
+
+  .vproto__sheet {
+    position: relative;
+    align-self: start;
+    margin: var(--v-cell-pad);
+    padding: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+    border: 1px solid var(--v-line);
+    border-radius: var(--ui-radius-md);
+    background: var(--color-surface);
+  }
+  .vproto__sheet-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.875rem;
+    align-items: start;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--color-brand-dark);
+  }
+  .vproto__sheet-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+  }
+  .vproto__meta {
+    margin: 0.375rem 0 0;
+    font-size: 0.875rem;
+    color: var(--ui-text-on-light-subtle);
+  }
+  /* Górny margines dokumentu: status przykładu stoi tam, gdzie na prawdziwym protokole jest nagłówek firmy. */
+  .vproto__doc {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--v-line-light);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ui-text-on-light-subtle);
+  }
+
+  .vproto__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vproto__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px dashed var(--v-line-light);
+    font-size: 0.9375rem;
+  }
+  .vproto__row-label { color: var(--ui-text-on-light); }
+  .vproto__row-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .vproto__row-value .v-glyph {
+    width: 1.125rem;
+    height: 1.125rem;
+    padding: 0.125rem;
+    border-radius: 50%;
+    background: var(--color-brand-accent);
+  }
+
+  /* Pointing at a result row nudges the value towards its label, like a meter needle settling on the reading. */
+  .vproto__row-value { transition: translate 300ms var(--v-ease); }
+  .vproto__row:hover .vproto__row-value { translate: -0.35rem 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .vproto__row-value { transition: none; }
+    .vproto__row:hover .vproto__row-value { translate: none; }
+  }
+
+  .vproto__foot { padding-top: 1.25rem; }
+  .vproto__foot p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ui-text-on-light-subtle);
+  }
+
+  @media (min-width: 64rem) {
+    .vproto__body { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Wynik zawsze w tej samej kolumnie po prawej, a dłuższa nazwa pomiaru łamie się w swojej. */
+    .vproto__row { flex-wrap: nowrap; }
+    .vproto__row-value { flex: none; }
+    .vproto__photo { grid-column: 1 / 3; }
+    .vproto__sheet { grid-column: 3 / 5; }
+    /* Przewód z procesu schodzi prawą krawędzią siatki i wchodzi w róg arkusza. */
+    .vproto--fed { overflow: clip; }
+    .vproto--fed .vproto__sheet::before,
+    .vproto--fed .vproto__sheet::after {
+      content: "";
+      position: absolute;
+      background: var(--color-brand-dark);
+      pointer-events: none;
+    }
+    .vproto--fed .vproto__sheet::before {
+      right: -1px;
+      bottom: 100%;
+      width: 2px;
+      height: 100vh;
+    }
+    .vproto--fed .vproto__sheet::after {
+      top: -1px;
+      right: 0;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      translate: 50% -50%;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Smart home and electrical emergency service | Volta Instalacje",
+    "description": "Plan smart home controls or get help diagnosing an electrical fault. Confirm scope, availability and next steps before work starts."
+  },
+  "label": "Smart home and urgent help",
+  "tagline": "Everyday control and help when something goes wrong",
+  "title": "Smart home and electrical emergency support",
+  "lead": "We can plan smart home functions for a renovation or an existing property, and help identify the next safe step when an electrical fault appears. Tell us what is happening and what you need.",
+  "sections": [
+    {
+      "heading": "Smart home controls that fit your routine",
+      "body": "Choose the functions that make daily life easier: lighting scenes, blind control, selected circuits, heating schedules or energy monitoring. We review the wiring, devices and preferred control method, then agree a system that can be used and maintained without unnecessary complexity. The scope includes a function plan, equipment selection and a handover that explains everyday operation."
+    },
+    {
+      "heading": "Electrical faults and urgent repairs",
+      "body": "If a circuit trips, equipment stops working or you notice unusual heat, smell or noise, describe the symptoms and what changed beforehand. We assess the issue, confirm whether an urgent visit is available and explain safe next steps and repair options. Do not touch exposed conductors or damaged equipment. If there is fire or immediate danger to life, contact emergency services."
+    },
+    {
+      "heading": "Common questions about availability and cost",
+      "body": "Short answers before the first call.",
+      "questions": [
+        {
+          "question": "What should I do if a breaker trips or I notice a burning smell?",
+          "answer": "Stop using the affected equipment, do not touch exposed conductors and describe the symptoms when you contact an electrician. If there is fire or immediate danger to life, call emergency services."
+        },
+        {
+          "question": "How quickly can someone come?",
+          "answer": "We confirm availability and response time when we know the location and issue, including whether an urgent visit can be arranged."
+        },
+        {
+          "question": "Who carries out the repair?",
+          "answer": "Before agreeing the work, we confirm the assigned person has qualifications appropriate to it. We explain the diagnosis, price, any measurements or protocol, and warranty terms before proceeding."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-smart-home.webp",
+    "alt": "Smart home control panel inside a modern home"
+  },
+  "cta": {
+    "label": "Ask about smart home",
+    "href": "/contact/"
+  }
+}

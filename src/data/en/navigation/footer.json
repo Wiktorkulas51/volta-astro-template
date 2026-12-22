@@ -1,0 +1,97 @@
+{
+  "about": "Electrical installations, testing and solar for homes and small businesses in Wrocław and the surrounding area since 2012.",
+  "contactTitle": "Contact Volta Instalacje",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Services, company information and contact",
+    "legalDocs": "Privacy, terms and cookie information"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        {
+          "label": "Installations and inspections",
+          "href": "/services/electrical-installations/"
+        },
+        {
+          "label": "Solar, storage and EV",
+          "href": "/services/solar-and-storage/"
+        },
+        {
+          "label": "Smart home and emergency support",
+          "href": "/services/smart-home-and-emergency/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Projects",
+          "href": "/work/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Information",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Planning electrical work?",
+    "description": "Tell us about your installation, renovation or energy project.",
+    "placeholder": "Contact details are shown on the contact page",
+    "consent": "We reply to messages on working days."
+  },
+  "promo": {
+    "tagline": "Electrical work and energy systems",
+    "title": "Plan the details before the work begins.",
+    "description": "Installations, measurements, solar, energy storage and home charging, shaped around your property.",
+    "ctaLabel": "Discuss your project",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/volta/about-workshop.webp",
+    "imageAlt": "Volta Instalacje workshop"
+  }
+}

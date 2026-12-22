@@ -1,0 +1,23 @@
+---
+// Why: przycisk Volty ma etykietę i osobną komórkę ze strzałką (jak zacisk na listwie). Wspólny Button
+// Voltaa ma wbudowane efekty przesuwania tła, które nie pasują do technicznej siatki, więc Volta ma własny atom.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import type { GlyphName } from '@components/ui/atoms/VoltGlyph.astro';
+import { formatInternalLink } from '@utils/url';
+
+interface Props {
+  href: string;
+  variant?: 'accent' | 'ink' | 'line';
+  icon?: GlyphName;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'accent', icon = 'arrow', class: className, ...rest } = Astro.props;
+const isExternal = /^(#|tel:|mailto:|https?:)/.test(href);
+---
+
+<a href={isExternal ? href : formatInternalLink(href)} class:list={['v-btn', `v-btn--${variant}`, className]} {...rest}>
+  <span class="v-btn__label"><slot /></span>
+  <span class="v-btn__icon"><VoltGlyph name={icon} /></span>
+</a>

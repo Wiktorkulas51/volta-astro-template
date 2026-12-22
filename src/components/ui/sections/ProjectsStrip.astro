@@ -1,0 +1,150 @@
+---
+// Why: realizacje to zdjęcia, więc dostają ciemne tło i szeroki pas, który wychodzi poza prawą krawędź ekranu.
+// Widać, że jest więcej, a podpis każdej pozycji to krótka metryczka: obiekt i zakres, jak w dokumentacji.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+const { projects } = getContent(getLocale(Astro));
+---
+
+<section class="vwork v-tone-ink v-rails v-section" aria-labelledby="vwork-title" data-vwork>
+  <div class="ui-container">
+    <header class="v-plate vwork__head mb-[clamp(2rem,1.25rem+2.5vw,3.5rem)]">
+      <h2 id="vwork-title" class="v-h2">{projects.title}</h2>
+      <div class="v-plate__row">
+        <p class="v-lead v-muted">{projects.description}</p>
+        <div class="vwork__controls flex items-center gap-2">
+          <button type="button" class="vwork__arrow" aria-label={projects.prevLabel} data-vwork-prev>
+            <VoltGlyph name="arrow-left" />
+          </button>
+          <button type="button" class="vwork__arrow" aria-label={projects.nextLabel} data-vwork-next>
+            <VoltGlyph name="arrow" />
+          </button>
+          <a href={formatInternalLink(projects.link.href)} class="v-link vwork__all ml-4">{projects.link.label}<VoltGlyph name="arrow" /></a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <ul class="vwork__track m-0 flex list-none gap-0 px-(--vwork-start) py-0" data-vwork-track tabindex="0" aria-label={projects.title}>
+    {projects.items.map((item) => (
+      <li class="vwork__item w-[min(84vw,26rem)] flex-none px-(--v-cell-pad)">
+        <figure class="vwork__figure relative m-0 overflow-hidden rounded-(--ui-radius-md)">
+          <img
+            src={item.image.src}
+            alt={item.image.alt}
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            class="vwork__image block aspect-[4/3] w-full object-cover"
+          />
+        </figure>
+        <div class="vwork__caption grid gap-4 pt-5 pb-2">
+          <h3 class="v-h3 vwork__name">{item.title}</h3>
+          <dl class="vwork__meta">
+            <div>
+              <dt class="v-field-label">{projects.typeLabel}</dt>
+              <dd>{item.type}</dd>
+            </div>
+            <div>
+              <dt class="v-field-label">{projects.scopeLabel}</dt>
+              <dd>{item.scope}</dd>
+            </div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  // Strzałki przewijają pas o jedną pozycję; reszta to natywne przewijanie z przyciąganiem.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-vwork-prev], [data-vwork-next]');
+    if (!button) return;
+    const track = button.closest('[data-vwork]')?.querySelector<HTMLElement>('[data-vwork-track]');
+    const item = track?.querySelector<HTMLElement>('li');
+    if (!track || !item) return;
+    const step = item.getBoundingClientRect().width;
+    const direction = button.hasAttribute('data-vwork-next') ? 1 : -1;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({ left: step * direction, behavior: reduce ? 'auto' : 'smooth' });
+  });
+</script>
+
+<style is:global>
+  .vwork {
+    /* Lewa krawędź pasa pokrywa się z lewą linią siatki, prawa wychodzi poza ekran. */
+    --vwork-start: max(var(--spacing-container-px), calc((100cqw - var(--spacing-container-max)) / 2 + var(--spacing-container-px)));
+    container-type: inline-size;
+    overflow: hidden;
+  }
+
+  .vwork__arrow {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid color-mix(in oklab, var(--color-on-primary) 28%, transparent);
+    border-radius: var(--ui-radius-md);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+  }
+  .vwork__arrow:hover { background: var(--color-brand-accent); border-color: var(--color-brand-accent); color: var(--color-brand-dark); }
+  .vwork__arrow:focus-visible { outline: 2px solid var(--color-brand-accent); outline-offset: 2px; }
+  .vwork__track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--vwork-start);
+    scrollbar-width: none;
+  }
+  .vwork__track::-webkit-scrollbar { display: none; }
+  .vwork__track:focus-visible { outline: 2px solid var(--color-brand-accent); outline-offset: 4px; }
+
+  .vwork__item {
+    scroll-snap-align: start;
+  }
+  .vwork__image {
+    transition: transform 700ms var(--v-ease);
+  }
+  .vwork__item:hover .vwork__image { transform: scale(1.03); }
+
+  .vwork__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    border-top: 1px solid var(--v-line);
+  }
+  .vwork__meta > div { padding: 0.75rem 1rem 0 0; }
+  .vwork__meta > div + div { padding-left: 1rem; border-left: 1px solid var(--v-line); }
+  /* Na telefonie dwie wąskie kolumny łamały obiekt i zakres na trzy linie, więc pola stoją jedno pod drugim. */
+  @media (max-width: 47.99rem) {
+    .vwork__meta { grid-template-columns: 1fr; }
+    .vwork__meta > div + div { padding-left: 0; border-left: 0; }
+  }
+  .vwork__meta dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: color-mix(in oklab, var(--color-on-primary) 86%, transparent);
+  }
+
+  @media (min-width: 64rem) {
+    .vwork__all { margin-left: 1.5rem; }
+
+    /* Pozycja ma szerokość dwóch kolumn siatki, więc krawędzie zdjęć trafiają w linie. */
+    .vwork__item {
+      width: calc((min(100cqw, var(--spacing-container-max)) - 2 * var(--spacing-container-px)) / 2);
+    }
+    .vwork__image { aspect-ratio: 16 / 10; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vwork__image, .vwork__arrow { transition: none; }
+  }
+</style>

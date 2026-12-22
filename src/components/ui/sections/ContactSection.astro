@@ -1,0 +1,136 @@
+---
+// Why: strona główna kończy się formularzem zamiast osobnego wezwania do działania. Kto doczytał do końca,
+// chce opisać swój budynek, więc dostaje od razu pola, a obok listę tego, co wystarczy napisać, i dane kontaktowe.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import ContactForm from '@components/ui/molecules/ContactForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { cta, company, contactPage, header } = getContent(getLocale(Astro));
+const card = contactPage.contactCard;
+const phoneHref = `tel:${company.phone.replace(/\s/g, '')}`;
+---
+
+<section id="kontakt" class="vcontact v-tone-ink v-rails v-section" aria-labelledby="vcontact-title">
+  <div class="ui-container vcontact__grid">
+    <div class="vcontact__copy">
+      <h2 id="vcontact-title" class="v-h2 vcontact__title">{cta.title}</h2>
+      <p class="v-lead v-muted">{cta.description}</p>
+
+      {cta.points && cta.points.length > 0 && (
+        <div class="vcontact__points">
+          <span class="v-field-label">{cta.pointsTitle}</span>
+          <ul>
+            {cta.points.map((point) => (
+              <li><span class="v-node" aria-hidden="true"></span>{point}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <dl class="vcontact__details">
+        <div>
+          <dt class="v-field-label">{header.emergency?.label ?? card?.phone}</dt>
+          <dd><a href={phoneHref} class="vcontact__phone"><VoltGlyph name="phone" />{company.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="v-field-label">{card?.email}</dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+        <div>
+          <dt class="v-field-label">{card?.hours}</dt>
+          <dd>{company.hours}</dd>
+        </div>
+        <div>
+          <dt class="v-field-label">{card?.address}</dt>
+          <dd>{company.address}, {company.city}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="vcontact__form">
+      <ContactForm />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .vcontact__grid {
+    display: grid;
+    gap: 3rem;
+  }
+  .vcontact__copy {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    padding-inline: var(--v-cell-pad);
+  }
+  .vcontact__form { padding-inline: var(--v-cell-pad); }
+
+  .vcontact__points ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vcontact__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+  }
+  .vcontact__points .v-node { flex: none; color: var(--color-brand-accent); }
+
+  .vcontact__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var(--v-line);
+  }
+  .vcontact__details > div {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--v-line);
+  }
+  .vcontact__details > div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--v-line); }
+  .vcontact__details dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--color-on-primary) 86%, transparent);
+  }
+  .vcontact__details a { color: inherit; text-decoration: none; }
+  .vcontact__details a:hover { color: var(--color-brand-accent); }
+  .vcontact__phone {
+    display: inline-flex;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .vcontact__phone .v-glyph { color: var(--color-brand-accent); }
+
+  /* Formularz to biały arkusz na ciemnym tle, jak protokół wyżej na stronie. */
+  .vcontact__form .contact-form {
+    color: var(--ui-text-on-light);
+    border-radius: var(--ui-radius-md);
+    box-shadow: none;
+  }
+
+  @media (max-width: 29.99rem) {
+    .vcontact__details { grid-template-columns: 1fr; }
+    .vcontact__details > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+
+  @media (min-width: 64rem) {
+    .vcontact__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+    .vcontact__copy { grid-column: 1 / 3; padding-right: clamp(1.5rem, 4vw, 4rem); }
+    .vcontact__form { grid-column: 3 / 5; }
+  }
+</style>

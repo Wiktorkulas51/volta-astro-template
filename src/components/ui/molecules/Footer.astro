@@ -1,0 +1,90 @@
+---
+// Why: stopka Volty nie jest osobnym panelem, tylko ostatnim rzędem tej samej siatki: znak i kontakt
+// w pierwszej kolumnie, linki w kolejnych, a pod spodem pasek dokumentów prawnych.
+import Logo from "@components/ui/atoms/Logo.astro";
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import { formatInternalLink } from "@utils/url";
+
+const { footer, company } = getContent(getLocale(Astro));
+
+interface Props {
+	id?: string;
+	class?: string;
+}
+
+const { id, class: className = "" } = Astro.props;
+const fullName = company.fullName || company.name;
+const phoneHref = `tel:${company.phone.replace(/\s/g, "")}`;
+---
+
+<footer id={id} transition:animate="none" class:list={["vfoot v-tone-ink v-rails v-rails--cells", className]}>
+	<div class="ui-container">
+		<div class="vfoot__grid grid grid-cols-[repeat(var(--v-cols),minmax(0,1fr))]">
+			<div class="vfoot__brand col-[1/-1] grid content-start justify-items-start gap-5 px-(--v-cell-pad) pt-14 pb-10 min-[64rem]:col-[1] min-[64rem]:pb-14">
+				<Logo variant="light" />
+				<p class="vfoot__about m-0 max-w-[22rem] text-[0.875rem] leading-[1.6] text-on-primary/66">{footer.about}</p>
+				<div class="vfoot__reach mt-1 grid gap-1.5">
+					<a href={phoneHref} class="vfoot__mail text-[0.9375rem] text-on-primary/78 no-underline">{company.phone}</a>
+					<a href={`mailto:${company.email}`} class="vfoot__mail text-[0.9375rem] text-on-primary/78 no-underline">{company.email}</a>
+				</div>
+			</div>
+
+			{footer.columns?.map((column) => (
+				<nav class="vfoot__col px-(--v-cell-pad) pt-6 pb-8 min-[64rem]:py-14" aria-label={column.title}>
+					<h2 class="vfoot__title m-0 mb-4 font-sans text-[0.8125rem] font-medium text-brand-accent">{column.title}</h2>
+					<ul class="grid m-0 list-none gap-2.5 p-0">
+						{column.links.map((link) => (
+							<li><a href={formatInternalLink(link.href)}>{link.label}</a></li>
+						))}
+					</ul>
+				</nav>
+			))}
+		</div>
+
+		<div class="vfoot__bar flex flex-wrap items-center justify-between gap-[0.75rem_2rem] border-t border-t-(--v-line) px-(--v-cell-pad) pt-5 pb-6">
+			<p class="vfoot__copy m-0 text-[0.8125rem] text-on-primary/58">{`© ${new Date().getFullYear()} ${fullName}. ${footer.copyrightText}`}</p>
+			<ul class="vfoot__legal flex flex-wrap gap-[0.5rem_1.5rem] m-0 list-none p-0" aria-label={footer.aria.legalDocs}>
+				{footer.legal?.map((link) => (
+					<li><a href={formatInternalLink(link.href)}>{link.label}</a></li>
+				))}
+				{footer.attribution?.href && (
+					<li class="text-[0.8125rem] text-on-primary/58">{footer.attribution.prefix} <a href={footer.attribution.href} target="_blank" rel="noopener">{footer.attribution.linkLabel}</a></li>
+				)}
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<style is:global>
+	.vfoot {
+		border-top: 1px solid var(--v-line);
+	}
+	.vfoot__mail:hover { color: var(--color-on-primary); text-decoration: underline; text-underline-offset: 0.25em; }
+
+	.vfoot__col {
+		border-top: 1px solid var(--v-line);
+	}
+	.vfoot__col a,
+	.vfoot__legal a {
+		color: color-mix(in oklab, var(--color-on-primary) 82%, transparent);
+		font-size: 0.9375rem;
+		text-decoration: none;
+		transition: color 200ms ease;
+	}
+	.vfoot__col a:hover,
+	.vfoot__legal a:hover {
+		color: var(--color-on-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+		text-decoration-color: var(--color-brand-accent);
+	}
+
+	.vfoot__legal a { font-size: 0.8125rem; }
+
+	@media (min-width: 64rem) {
+		.vfoot__col {
+			border-top: 0;
+		}
+	}
+</style>

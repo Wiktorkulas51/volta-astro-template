@@ -1,0 +1,55 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import PageHero from '@components/ui/molecules/PageHero.astro';
+import ContentRows from '@components/ui/molecules/ContentRows.astro';
+import ServiceSidebar from '@components/ui/molecules/ServiceSidebar.astro';
+import CircuitProcess from '@components/ui/sections/CircuitProcess.astro';
+import CtaPanel from '@components/ui/sections/CtaPanel.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+// Każda usługa ma własną stronę w treści, a wszystkie korzystają z jednego układu.
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const { breadcrumbs, servicesPage } = content;
+const page = content[serviceViews[Astro.props.service]];
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHero
+    variant="banner"
+    title={page.title}
+    pageLabel={page.label}
+    breadcrumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+    description={page.lead}
+    primaryAction={page.cta}
+    image={{ src: page.heroImage?.src, alt: page.heroImage?.alt ?? '' }}
+    imagePlaceholder="Photo slot, 21:9. The service in progress on site, calm area on the left for the title."
+    imageNote={page.heroImage?.note}
+  />
+  <Section class="v-tone-page v-rails v-rails--aside v-section v-section--rows">
+    <Container>
+      <div class="service-layout">
+        <div class="service-layout__main">
+          <ContentRows sections={page.sections} />
+        </div>
+        <ServiceSidebar />
+      </div>
+    </Container>
+  </Section>
+  <CircuitProcess />
+  <CtaPanel action={page.cta} />
+</Layout>

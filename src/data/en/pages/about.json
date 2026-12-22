@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "About Volta Instalacje | Electrical work in Wrocław",
+    "description": "A considered approach to electrical installations, energy systems and everyday service for homes and businesses."
+  },
+  "label": "About Volta",
+  "tagline": "Careful work starts with a clear conversation",
+  "title": "Electrical work with the details thought through.",
+  "lead": "We begin with the building, the people who use it and the outcome you want. That helps turn a broad idea into a practical scope, from one new circuit to a coordinated energy system.",
+  "sections": [
+    {
+      "heading": "A plan that fits the property",
+      "body": "Every home and business uses electricity differently. We take time to understand the existing installation, equipment and future plans before recommending a route forward."
+    },
+    {
+      "heading": "Clear decisions at each stage",
+      "body": "Before work starts, we agree the scope, sequence, access, price and timing with you. Where measurements or documents are needed, you know who signs them and what you receive at handover."
+    },
+    {
+      "heading": "Safety and workmanship",
+      "body": "Every job is led by an electrician with SEP qualifications for that scope. Testing, insurance and warranty terms are confirmed in writing before we start."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/about-team.webp",
+    "alt": "Three electricians discussing the work plan beside a charcoal van outside a house near Wrocław"
+  },
+  "cta": {
+    "label": "Ask for a quote",
+    "href": "/contact/"
+  },
+  "team": {
+    "title": "The people who will come to your property.",
+    "description": "A small crew with one lead electrician. The same person surveys the building, agrees the scope and signs the test report.",
+    "image": {
+      "src": "/images/volta/about-workshop.webp",
+      "alt": "Tools, cables and a meter prepared in the Volta Instalacje workshop"
+    },
+    "people": [
+      {
+        "name": "Tomasz Wrona",
+        "role": "Owner, lead electrician",
+        "detail": "SEP E and D certificates up to 1 kV. Surveys the building, agrees the scope and carries out handover tests."
+      },
+      {
+        "name": "Michał Kos",
+        "role": "Electrician, wiring and boards",
+        "detail": "SEP E certificate up to 1 kV. Leads installation work in homes and shops, from cable routes to the board."
+      },
+      {
+        "name": "Karolina Wrona",
+        "role": "Office, scheduling and paperwork",
+        "detail": "Books site visits, keeps track of dates and sends test reports after handover."
+      }
+    ],
+    "facts": [
+      {
+        "label": "In business",
+        "value": "since 2012"
+      },
+      {
+        "label": "Crew",
+        "value": "4 SEP certified electricians"
+      },
+      {
+        "label": "Area",
+        "value": "Wrocław and 30 km around"
+      },
+      {
+        "label": "Insurance",
+        "value": "Liability cover up to PLN 500,000"
+      }
+    ]
+  }
+}

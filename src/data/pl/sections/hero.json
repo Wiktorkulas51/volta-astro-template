@@ -1,0 +1,39 @@
+{
+  "title": "Instalacje, które mają jasny plan.",
+  "description": "Nowa instalacja, modernizacja, fotowoltaika albo ładowarka do auta. Najpierw oglądamy budynek i ustalamy zakres, potem montujemy i oddajemy protokół pomiarów.",
+  "primaryCta": {
+    "label": "Zobacz usługi",
+    "href": "/services/"
+  },
+  "secondaryCta": {
+    "label": "Opowiedz o instalacji",
+    "href": "/contact/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnia ocen w Google"
+  },
+  "image": {
+    "src": "/images/volta/hero-electrician.webp",
+    "alt": "Elektryk przygotowuje instalację elektryczną w domu",
+    "placeholder": "Elektryk przy pracy w nowoczesnym domu."
+  },
+  "facts": [
+    {
+      "title": "Uprawnienia SEP",
+      "text": "E i D do 1 kV"
+    },
+    {
+      "title": "Protokół pomiarów",
+      "text": "po każdej instalacji"
+    },
+    {
+      "title": "Pogotowie elektryczne",
+      "text": "dyżur 7 dni w tygodniu"
+    },
+    {
+      "title": "Wrocław i okolice",
+      "text": "dojazd do 30 km"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "fullName": "Volta Instalacje",
+  "name": "Volta Instalacje",
+  "branding": {
+    "logoImage": "/logo.svg",
+    "icon": "lightning",
+    "font": "Barlow Condensed",
+    "tagline": "Electrical work, clearly planned.",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "logo"
+  },
+  "tagline": "Electrical installations and energy systems, planned with care.",
+  "email": "biuro@volta-elektryk.pl",
+  "phone": "+48 71 346 58 20",
+  "address": "ul. Robotnicza 72",
+  "zipCode": "53-608",
+  "city": "Wrocław",
+  "hours": "Monday to Friday, 7:00 to 17:00. On call for emergencies 7 days a week.",
+  "socials": {
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/"
+  }
+}

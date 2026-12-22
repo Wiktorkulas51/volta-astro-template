@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Smart home i pogotowie elektryczne | Volta Instalacje",
+    "description": "Zaplanuj automatykę domu lub zgłoś usterkę elektryczną. Ustal zakres, dostępność i kolejne kroki przed rozpoczęciem prac."
+  },
+  "label": "Smart home i pogotowie",
+  "tagline": "Codzienne sterowanie i pomoc przy usterkach",
+  "title": "Smart home i pogotowie elektryczne",
+  "lead": "Planujemy funkcje smart home w remoncie lub istniejącym budynku, a przy usterce pomagamy ustalić bezpieczny kolejny krok. Opisz sytuację i to, czego potrzebujesz.",
+  "sections": [
+    {
+      "heading": "Sterowanie smart home dopasowane do Twojego dnia",
+      "body": "Wybierz funkcje, które ułatwią codzienne korzystanie z domu: sceny oświetlenia, rolety, wybrane obwody, harmonogram ogrzewania lub monitoring energii. Sprawdzamy instalację, urządzenia i preferowany sposób sterowania, a następnie układamy system zrozumiały w obsłudze i serwisie. Zakres obejmuje plan funkcji, dobór urządzeń i instruktaż po zakończeniu."
+    },
+    {
+      "heading": "Awarie elektryczne i pilne naprawy",
+      "body": "Jeśli wybija zabezpieczenie, przestaje działać urządzenie albo pojawia się nietypowe ciepło, zapach lub dźwięk, opisz objawy i wcześniejsze okoliczności. Ocenimy problem, potwierdzimy możliwość pilnej wizyty i wyjaśnimy bezpieczne kroki oraz warianty naprawy. Nie dotykaj odsłoniętych przewodów ani uszkodzonego sprzętu. Przy pożarze lub bezpośrednim zagrożeniu życia skontaktuj się ze służbami ratunkowymi."
+    },
+    {
+      "heading": "Częste pytania o dostępność i koszt",
+      "body": "Krótkie odpowiedzi przed pierwszą rozmową.",
+      "questions": [
+        {
+          "question": "Co zrobić, gdy wybija zabezpieczenie albo czuć spaleniznę?",
+          "answer": "Przestań używać urządzenia, nie dotykaj odsłoniętych przewodów i opisz objawy przy kontakcie z elektrykiem. Przy pożarze lub bezpośrednim zagrożeniu życia wezwij służby ratunkowe."
+        },
+        {
+          "question": "Jak szybko może przyjechać elektryk?",
+          "answer": "Dostępność i czas reakcji potwierdzamy po poznaniu lokalizacji i rodzaju usterki, także przy pilnej wizycie."
+        },
+        {
+          "question": "Kto wykona naprawę i czy ma wymagane kwalifikacje?",
+          "answer": "Potwierdzamy to przed ustaleniem prac. Diagnozę, cenę, wymagane pomiary, protokół i warunki gwarancji omawiamy przed naprawą."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-smart-home.webp",
+    "alt": "Panel sterowania smart home w nowoczesnym domu"
+  },
+  "cta": {
+    "label": "Zapytaj o smart home",
+    "href": "/contact/"
+  }
+}

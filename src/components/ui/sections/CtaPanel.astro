@@ -1,0 +1,30 @@
+---
+// Why: podstrony kończą się żółtym pasem tej samej siatki co pas awarii na stronie głównej: pytanie, krótka
+// wskazówka i jedno działanie. Telefon jest w pasku nawigacji i w bocznej kolumnie usług, więc pas go nie powtarza.
+import VoltButton from '@components/ui/atoms/VoltButton.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { cta: homeCta } = getContent(getLocale(Astro));
+
+interface Props {
+  title?: string;
+  description?: string;
+  action?: { label: string; href: string };
+}
+
+const {
+  title = homeCta.title,
+  description = homeCta.description,
+  action = homeCta.cta,
+} = Astro.props;
+---
+
+<section class="vcta v-tone-accent v-rails">
+  <div class="ui-container vcta__grid grid gap-6 py-[clamp(3rem,2rem+3vw,5.5rem)] *:px-(--v-cell-pad) min-[64rem]:grid-cols-4 min-[64rem]:gap-0 min-[64rem]:items-end">
+    <h2 class="v-h2 vcta__title min-[64rem]:col-[1/3]">{title}</h2>
+    <p class="vcta__lead m-0 max-w-lg text-[1rem] leading-[1.6] text-brand-dark/82 min-[64rem]:col-[3]">{description}</p>
+    <div class="vcta__actions grid justify-items-start gap-4 min-[64rem]:col-[4]">
+      <VoltButton href={action.href} variant="ink">{action.label}</VoltButton>
+    </div>
+  </div>
+</section>

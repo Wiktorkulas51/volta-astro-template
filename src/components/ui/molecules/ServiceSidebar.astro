@@ -1,0 +1,97 @@
+---
+// Why: na stronie usługi czwarta kolumna siatki trzyma listę sąsiednich usług i telefon przez całą lekturę,
+// bo na tej podstronie klient już porównuje i decyduje.
+import VoltButton from '@components/ui/atoms/VoltButton.astro';
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company, cta } = getContent(locale);
+
+const currentPath = formatInternalLink(Astro.url.pathname);
+const telHref = `tel:${company.phone.replace(/[^\d+]/g, '')}`;
+const serviceLinks = header.items.find((item) => item.children?.length)?.children ?? [];
+---
+
+<aside class="service-sidebar grid content-start gap-5 px-(--v-cell-pad) min-[64rem]:sticky min-[64rem]:top-[calc(var(--site-header-height,4.5rem)_+_1.5rem)] min-[64rem]:col-[4] min-[64rem]:pt-[clamp(1.5rem,1.1rem+1.2vw,2.5rem)]">
+  <nav class="service-sidebar__nav" aria-label={t('serviceSidebar.navLabel')}>
+    <h2 class="service-sidebar__title m-0 mb-2 text-[0.8125rem] font-medium text-(--ui-text-on-light-subtle)">{t('serviceSidebar.title')}</h2>
+    <ul>
+      {serviceLinks.map((item) => {
+        const href = formatInternalLink(item.href);
+        const active = href === currentPath;
+        return (
+          <li>
+            <a href={href} class:list={['service-sidebar__link', active && 'is-active']} aria-current={active ? 'page' : undefined}>
+              <span class="v-node" aria-hidden="true"></span>
+              <span>{item.label}</span>
+              <VoltGlyph name="arrow" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="service-sidebar__contact v-tone-ink grid justify-items-start gap-4 px-5 py-6 rounded-(--ui-radius-md)">
+    <h2 class="service-sidebar__contact-title m-0 font-heading text-[1.625rem] font-bold leading-[1.05]">{t('serviceSidebar.contactTitle')}</h2>
+    <p class="service-sidebar__contact-text m-0 text-[0.9375rem] leading-[1.55] text-on-primary/74">{t('serviceSidebar.contactText')}</p>
+    <a href={telHref} class="service-sidebar__phone inline-flex items-center gap-2 font-heading text-[1.625rem] font-bold no-underline [color:inherit]"><VoltGlyph name="phone" />{company.phone}</a>
+    <VoltButton href={cta.cta.href} variant="accent">{cta.cta.label}</VoltButton>
+  </div>
+</aside>
+
+<style is:global>
+  .service-layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .service-layout__main {
+    display: grid;
+    gap: 2rem;
+  }
+  .service-layout__main .content-rows { --rows-cols: 3; --rows-head: 1; }
+  .v-section--rows .service-layout { padding-bottom: var(--v-cell-pad); }
+
+  .service-sidebar__nav ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--v-line); }
+  .service-sidebar__link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--v-line);
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-decoration: none;
+  }
+  .service-sidebar__link .v-glyph { width: 1rem; height: 1rem; transition: transform 350ms var(--v-ease); }
+  .service-sidebar__link:hover .v-glyph { transform: translateX(3px); }
+  .service-sidebar__link .v-node { color: color-mix(in oklab, var(--color-brand-dark) 45%, transparent); }
+  .service-sidebar__link.is-active .v-node,
+  .service-sidebar__link:hover .v-node { color: var(--color-brand-dark); --v-node-fill: var(--color-brand-accent); }
+
+  .service-sidebar__phone .v-glyph { color: var(--color-brand-accent); }
+  .service-sidebar__phone:hover { color: var(--color-brand-accent); }
+
+  @media (min-width: 64rem) {
+    .service-layout {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+    .service-layout__main { grid-column: 1 / 4; }
+    .v-section--rows .service-layout { padding-bottom: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-sidebar__link .v-glyph { transition: none; }
+  }
+</style>

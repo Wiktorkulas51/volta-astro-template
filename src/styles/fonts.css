@@ -1,0 +1,6 @@
+/* Volta: wąski Barlow Condensed na nagłówki i Onest na treść, oba z pakietów, bez zapytań do sieci. */
+@import "@fontsource/barlow-condensed/latin-ext-600.css";
+@import "@fontsource/barlow-condensed/latin-ext-700.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource-variable/onest";

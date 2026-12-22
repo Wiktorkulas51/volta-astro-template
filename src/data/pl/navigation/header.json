@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "label": "Start",
+      "href": "/"
+    },
+    {
+      "label": "Usługi",
+      "href": "/services/",
+      "children": [
+        {
+          "label": "Instalacje i pomiary",
+          "href": "/services/electrical-installations/"
+        },
+        {
+          "label": "Fotowoltaika, magazyny i EV",
+          "href": "/services/solar-and-storage/"
+        },
+        {
+          "label": "Smart home i pogotowie",
+          "href": "/services/smart-home-and-emergency/"
+        }
+      ]
+    },
+    {
+      "label": "O firmie",
+      "href": "/about/"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o wycenę",
+    "href": "/contact/",
+    "hoverLabel": "Ustalmy kolejny krok"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu",
+    "menuClose": "Zamknij menu",
+    "menuExpand": "Rozwiń usługi",
+    "navMain": "Nawigacja główna",
+    "drawer": "Menu nawigacyjne",
+    "language": "Język"
+  },
+  "emergency": {
+    "label": "Pogotowie",
+    "note": "dyżur 7 dni w tygodniu"
+  }
+}

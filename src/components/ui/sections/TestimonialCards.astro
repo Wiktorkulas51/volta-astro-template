@@ -1,0 +1,55 @@
+---
+// Why: opinie stoją w komórkach siatki, bez kart i bez gwiazdek przy każdej wypowiedzi. Pierwsza kolumna
+// to tytuł i średnia ocen, kolejne to wypowiedzi klientów.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { testimonials } = getContent(getLocale(Astro));
+---
+
+<section class="vquotes v-tone-page v-rails v-rails--cells v-section" aria-labelledby="vquotes-title">
+  <div class="ui-container vquotes__grid grid gap-8 min-[64rem]:grid-cols-4 min-[64rem]:gap-0">
+    <div class="vquotes__head grid content-between gap-6 min-[64rem]:px-(--v-cell-pad)">
+      <h2 id="vquotes-title" class="v-h2 vquotes__title">{testimonials.title}</h2>
+      <p class="vquotes__rating m-0 flex items-center gap-3.5 text-[0.8125rem] leading-[1.4] text-(--ui-text-on-light-subtle)">
+        <strong>{testimonials.rating.score}</strong>
+        <span>{testimonials.rating.label}</span>
+      </p>
+    </div>
+    {testimonials.items.map((item) => (
+      <figure class="vquotes__item m-0 grid content-start gap-5 pt-6 min-[64rem]:px-(--v-cell-pad) min-[64rem]:py-0">
+        <svg class="vquotes__mark h-6 w-8 fill-brand-accent" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 24V13.5C2 6.5 6 2 13 1v4.5c-3.6.9-5.3 3.3-5.5 7H13V24Zm17 0V13.5C19 6.5 23 2 30 1v4.5c-3.6.9-5.3 3.3-5.5 7H30V24Z" /></svg>
+        <blockquote><p>{item.quote}</p></blockquote>
+        <figcaption class="grid gap-0.5 text-[0.875rem]">
+          <strong>{item.author}</strong>
+          <span>{item.role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+  .vquotes__title { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem); }
+  .vquotes__rating strong {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--ui-text-on-light);
+  }
+  .vquotes__item {
+    border-top: 1px solid var(--v-line);
+  }
+  .vquotes__item blockquote { margin: 0; }
+  .vquotes__item blockquote p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .vquotes__item figcaption span { color: var(--ui-text-on-light-subtle); }
+
+  @media (min-width: 64rem) {
+    .vquotes__item {
+      border-top: 0;
+    }
+  }
+</style>

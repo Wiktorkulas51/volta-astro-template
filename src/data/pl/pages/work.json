@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Realizacje | Volta Instalacje",
+    "description": "Wybrane realizacje Volta Instalacje: instalacje w domach i lokalach, fotowoltaika, magazyny energii i ładowanie aut."
+  },
+  "label": "Realizacje",
+  "tagline": "Nasze prace",
+  "title": "Realizacje dla domów, firm i systemów energii.",
+  "lead": "Wybrane prace z Wrocławia i okolic: obiekt, zakres i efekt.",
+  "sections": [
+    {
+      "heading": "Dom jednorodzinny, Wrocław Krzyki",
+      "body": "Nowa rozdzielnica, osobne obwody dla kuchni i pralni oraz oświetlenie dopasowane do etapów remontu.",
+      "image": {
+        "src": "/images/volta/project-home.webp",
+        "alt": "Uporządkowana rozdzielnica w przedpokoju domu jednorodzinnego"
+      }
+    },
+    {
+      "heading": "Lokal usługowy, Wrocław Śródmieście",
+      "body": "Oświetlenie, stanowiska pracy i osobne obwody dla urządzeń w niewielkim lokalu usługowym.",
+      "image": {
+        "src": "/images/volta/project-business.webp",
+        "alt": "Instalacja elektryczna w niewielkim lokalu usługowym"
+      }
+    },
+    {
+      "heading": "Dom z fotowoltaiką, Oleśnica",
+      "body": "Fotowoltaika, magazyn energii i ładowarka do auta zaplanowane jako jeden układ dla budynku.",
+      "image": {
+        "src": "/images/volta/project-energy.webp",
+        "alt": "Panele fotowoltaiczne, magazyn energii i ładowarka samochodu elektrycznego przy domu"
+      }
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-ev.webp",
+    "alt": "Ładowarka samochodu elektrycznego zamontowana przy domu"
+  },
+  "cta": {
+    "label": "Omówmy Twój projekt",
+    "href": "/contact/"
+  }
+}

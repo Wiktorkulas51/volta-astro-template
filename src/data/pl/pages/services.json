@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Usługi elektryczne we Wrocławiu | Volta Instalacje",
+    "description": "Instalacje i pomiary elektryczne, fotowoltaika, magazyny, ładowarki EV, smart home i diagnoza pilnych usterek."
+  },
+  "label": "Usługi",
+  "tagline": "Jasny plan prac elektrycznych",
+  "title": "Instalacje dla domu, firmy i nowoczesnych systemów energii.",
+  "lead": "Remontujesz, planujesz fotowoltaikę czy szukasz przyczyny usterki? Zacznijmy od rozmowy o budynku i efekcie, którego potrzebujesz. Wybierz obszar i sprawdź, co może objąć współpraca.",
+  "sections": [
+    {
+      "heading": "Instalacje i pomiary",
+      "body": "Zaplanuj prace w nowym domu, podczas remontu, w biurze lub lokalu usługowym. Ustal układ obwodów, urządzenia, przeglądy i dokumentację pomiarową dla konkretnego zakresu."
+    },
+    {
+      "heading": "Fotowoltaika, magazyny i ładowarki EV",
+      "body": "Połącz produkcję energii, magazynowanie i ładowanie samochodu w projekcie dobranym do budynku, mocy instalacji i sposobu korzystania z energii. Ewentualne wsparcie zależy od aktualnych zasad programu i sytuacji wnioskodawcy."
+    },
+    {
+      "heading": "Smart home i pilna pomoc",
+      "body": "Wybierz sterowanie oświetleniem, roletami i urządzeniami albo zapytaj o kolejny krok przy usterce. Dostępność i czas reakcji potwierdzamy dla konkretnego zgłoszenia."
+    },
+    {
+      "heading": "Zakres przed rozpoczęciem prac",
+      "body": "Sprawdzamy potrzeby i warunki, a następnie uzgadniamy zakres, kolejność, cenę i termin. Kwalifikacje, pomiary, dokumenty oraz warunki gwarancji potwierdzamy dla danego zlecenia."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/project-energy.webp",
+    "alt": "Dom z fotowoltaiką na dachu i magazynem energii w garażu"
+  },
+  "cta": {
+    "label": "Zapytaj o wycenę",
+    "href": "/contact/"
+  }
+}

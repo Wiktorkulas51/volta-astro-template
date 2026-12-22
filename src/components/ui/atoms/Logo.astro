@@ -1,0 +1,28 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { company } = getContent(getLocale(Astro));
+
+interface Props {
+  variant?: 'light' | 'dark' | 'inherit';
+  showText?: boolean;
+  className?: string;
+  density?: 'default' | 'compact';
+}
+
+const { variant = 'dark', showText = true, className = '', density = 'default' } = Astro.props;
+const imagePath = company.branding.logoImage || '/logo.svg';
+const logoPath = imagePath.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${imagePath}` : imagePath;
+const file = showText ? logoPath : '/logo-symbol.svg';
+const src = variant === 'light' ? file.replace(/\.svg$/, '-light.svg') : file;
+---
+
+<span class:list={['volta-logo', `volta-logo--${density}`, className]}>
+  <img src={src} alt={company.name} width={showText ? 211 : 64} height="64" loading="eager" decoding="async" />
+</span>
+
+<style is:global>
+  .volta-logo { display: inline-flex; align-items: center; }
+  .volta-logo img { display: block; width: auto; height: 2.5rem; }
+  .volta-logo--compact img { height: 2.25rem; }
+</style>

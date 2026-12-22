@@ -1,0 +1,36 @@
+---
+// Why: treść podstron to wiersze tej samej siatki co strona główna: nagłówek w lewej połowie arkusza,
+// tekst w prawej. Czyta się to jak uporządkowaną odpowiedź na pytania klienta.
+// Obok bocznej kolumny (strony usług) nagłówek zajmuje jedną kolumnę, a tekst dwie.
+// Wiersz z pytaniami ma pod krótkim wstępem listę pytań, żeby odpowiedzi dało się przeskanować wzrokiem.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+
+interface Props {
+  sections: { heading: string; body: string; questions?: { question: string; answer: string }[] }[];
+  class?: string;
+}
+
+const { sections, class: className = '' } = Astro.props;
+---
+
+<div class:list={['content-rows [--rows-cols:4] [--rows-head:2] [--rows-body:2] border-b border-b-(--v-line)', className]}>
+  {sections.map((section) => (
+    <div class="content-rows__row relative grid gap-3 border-t border-t-(--v-line) py-[clamp(1.5rem,1.1rem+1.2vw,2.5rem)] px-(--v-cell-pad) min-[64rem]:grid-cols-[repeat(var(--rows-cols),minmax(0,1fr))] min-[64rem]:gap-0 min-[64rem]:px-0">
+      <Heading level={2} class="content-rows__heading m-0 text-[clamp(1.5rem,1.2rem+0.9vw,2.125rem)] leading-none min-[64rem]:col-[1/span_var(--rows-head)] min-[64rem]:max-w-[14em] min-[64rem]:px-(--v-cell-pad)">{section.heading}</Heading>
+      <div class="content-rows__body max-w-[62ch] text-brand-dark/78 min-[64rem]:col-[span_var(--rows-body)] min-[64rem]:px-(--v-cell-pad)">
+        <Text variant="body">{section.body}</Text>
+        {section.questions && section.questions.length > 0 && (
+          <dl class="content-rows__qa m-0 mt-5 border-t border-t-(--v-line)">
+            {section.questions.map((item) => (
+              <div class="content-rows__qa-item grid gap-1.5 border-b border-b-(--v-line) [border-bottom-style:dashed] py-4 last:border-b-0 last:pb-0 last:[border-bottom-style:none]">
+                <dt class="font-heading text-[1.25rem] leading-[1.1] font-bold text-brand-dark">{item.question}</dt>
+                <dd class="m-0 text-[0.9375rem] leading-[1.6]">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+  ))}
+</div>

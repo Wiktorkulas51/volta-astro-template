@@ -1,0 +1,208 @@
+---
+// Why: menu mobilne Volty to pełny ciemny ekran z tą samą siatką linii co strona: duże linki w kroju nagłówków,
+// usługi rozwijane w miejscu, a na dole telefon pogotowia i wycena, bo na telefonie to dwa główne działania.
+// Skrypt src/scripts/drawer.ts steruje #site-nav-drawer, atrybutami data-navbar-* i klasą .ui-nav-drawer__item.
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import Logo from "@components/ui/atoms/Logo.astro";
+import VoltGlyph from "@components/ui/atoms/VoltGlyph.astro";
+import LanguageSwitcher from "@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro";
+import { formatInternalLink } from "@utils/url";
+import { routePath } from "@/i18n/routes";
+
+const locale = getLocale(Astro);
+const { header, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s/g, "")}`;
+const subId = (index: number) => `vdrawer-sub-${index}`;
+---
+
+<div id="site-nav-drawer" class="vdrawer lg:hidden" role="presentation">
+	<aside class="vdrawer__sheet v-rails" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+		<div class="ui-container vdrawer__top flex flex-none items-center justify-between h-[var(--site-header-height,4.5rem)] border-b border-b-(--v-line)">
+			<a href={routePath("home", locale)} class="vdrawer__logo" data-navbar-close>
+				<Logo variant="light" density="compact" />
+			</a>
+			<button type="button" class="vdrawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+				<VoltGlyph name="plus" />
+			</button>
+		</div>
+
+		<div class="vdrawer__scroller flex flex-1 flex-col justify-between overflow-y-auto overscroll-contain">
+			<nav class="ui-container vdrawer__nav pt-2" aria-label={header.aria.navMain}>
+				{header.items.map((item, index) => (
+					<div class="ui-nav-drawer__item vdrawer__item" style={`--stagger: ${index}`}>
+						<div class="vdrawer__row flex items-center justify-between">
+							<a href={formatInternalLink(item.href)} class="vdrawer__link" data-navbar-close>{item.label}</a>
+							{item.children?.length && (
+								<button
+									type="button"
+									class="vdrawer__expand"
+									data-navbar-sub-toggle
+									aria-expanded="false"
+									aria-controls={subId(index)}
+									aria-label={`${header.aria.menuExpand}: ${item.label}`}
+								>
+									<VoltGlyph name="caret" />
+								</button>
+							)}
+						</div>
+						{item.children?.length && (
+							<div class="vdrawer__sub" id={subId(index)}>
+								<div class="vdrawer__sub-inner">
+									{item.children.map((child) => (
+										<a href={formatInternalLink(child.href)} class="vdrawer__sub-link" data-navbar-close>
+											<span class="v-node" aria-hidden="true"></span>
+											{child.label}
+										</a>
+									))}
+								</div>
+							</div>
+						)}
+					</div>
+				))}
+			</nav>
+
+			<div class="ui-container vdrawer__bottom grid gap-4 pt-8 pb-6">
+				<a href={phoneHref} class="vdrawer__sos flex items-center gap-4 [color:inherit] no-underline">
+					<span class="vdrawer__sos-icon"><VoltGlyph name="phone" /></span>
+					<span>
+						<span class="v-field-label">{header.emergency?.label}, {header.emergency?.note}</span>
+						<span class="vdrawer__sos-number block font-heading text-[2rem] leading-[1.05] font-bold">{company.phone}</span>
+					</span>
+				</a>
+				<a href={formatInternalLink(header.cta.href)} class="v-btn v-btn--accent vdrawer__cta" data-navbar-close>
+					<span class="v-btn__label">{header.cta.label}</span>
+					<span class="v-btn__icon"><VoltGlyph name="arrow" /></span>
+				</a>
+				<div class="vdrawer__meta flex items-center justify-between gap-4 border-t border-t-(--v-line) pt-4">
+					<a href={`mailto:${company.email}`} class="vdrawer__mail">{company.email}</a>
+					<LanguageSwitcher variant="segmented" />
+				</div>
+			</div>
+		</div>
+	</aside>
+</div>
+
+<style is:global>
+	.vdrawer {
+		position: fixed;
+		inset: 0;
+		z-index: 1100;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.vdrawer.is-open {
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	/* Podwójna klasa: .v-rails z volta.css ładuje się później i ustawia position: relative. */
+	.vdrawer .vdrawer__sheet {
+		--v-line: var(--v-line-dark);
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		background: var(--color-brand-dark);
+		color: var(--color-on-primary);
+		clip-path: inset(0 0 100% 0);
+		transition: clip-path 500ms var(--v-ease);
+	}
+	.vdrawer.is-open .vdrawer__sheet { clip-path: inset(0 0 0 0); }
+
+	.vdrawer__logo { color: inherit; text-decoration: none; }
+	.vdrawer__close {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--v-line);
+		border-radius: var(--ui-radius-md);
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.vdrawer__close .v-glyph { transform: rotate(45deg); }
+
+	.vdrawer__item {
+		border-bottom: 1px solid var(--v-line);
+		opacity: 0;
+		transform: translateY(0.75rem);
+		transition: opacity 400ms ease, transform 500ms var(--v-ease);
+	}
+	.vdrawer.is-open .vdrawer__item {
+		opacity: 1;
+		transform: none;
+		transition-delay: calc(120ms + var(--stagger, 0) * 50ms);
+	}
+
+	.vdrawer__link {
+		flex: 1;
+		padding-block: 0.875rem;
+		font-family: var(--font-heading);
+		font-size: clamp(2.25rem, 1.6rem + 3vw, 3rem);
+		font-weight: 700;
+		line-height: 1;
+		color: inherit;
+		text-decoration: none;
+	}
+	.vdrawer__link:hover, .vdrawer__link:focus-visible { color: var(--color-brand-accent); }
+
+	.vdrawer__expand {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--v-line);
+		border-radius: var(--ui-radius-md);
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.vdrawer__expand .v-glyph { transition: transform 300ms var(--v-ease); }
+	.vdrawer__item.is-open .vdrawer__expand .v-glyph { transform: rotate(180deg); }
+
+	.vdrawer__sub {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 400ms var(--v-ease);
+	}
+	.vdrawer__item.is-open .vdrawer__sub { grid-template-rows: 1fr; }
+	.vdrawer__sub-inner {
+		overflow: hidden;
+		display: grid;
+	}
+	.vdrawer__sub-link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding-block: 0.625rem;
+		color: color-mix(in oklab, var(--color-on-primary) 78%, transparent);
+		font-size: 1.0625rem;
+		text-decoration: none;
+	}
+	.vdrawer__sub-link:last-child { padding-bottom: 1.25rem; }
+	.vdrawer__sub-link .v-node { color: var(--color-brand-accent); }
+	.vdrawer__sub-link:hover { color: var(--color-on-primary); }
+
+	.vdrawer__sos-icon {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: var(--ui-radius-md);
+		background: var(--color-brand-accent);
+		color: var(--color-brand-dark);
+	}
+	.vdrawer__cta { justify-content: space-between; }
+	.vdrawer__mail {
+		color: color-mix(in oklab, var(--color-on-primary) 72%, transparent);
+		font-size: 0.9375rem;
+		text-decoration: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.vdrawer__sheet, .vdrawer__item, .vdrawer__sub, .vdrawer__expand .v-glyph { transition: none; }
+	}
+</style>

@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Electrical installations for homes and businesses | Volta Instalacje",
+    "description": "Electrical installations, renovations, inspections and measurements in Wrocław. Plan a scope around your property and intended use."
+  },
+  "label": "Installations and measurements",
+  "tagline": "For homes, renovations and business premises",
+  "title": "Electrical installations planned around the way you use your space.",
+  "lead": "From a new circuit or a full renovation to an electrical inspection, we start by understanding the building, your plans and the work already in place.",
+  "sections": [
+    {
+      "heading": "Home installations and renovation work",
+      "body": "We plan circuits, sockets, lighting points and distribution boards for new homes and renovations. Before work starts, we review the available plans, discuss appliance locations and coordinate the sequence with other trades. The proposed scope reflects the building and the agreed design, with clear notes on what is included."
+    },
+    {
+      "heading": "Installations for offices and small businesses",
+      "body": "For offices, shops and service premises, we can plan power and lighting around equipment, workstations, customer areas and operating hours. A site review helps identify existing circuits, access constraints and any downtime to coordinate. You receive a written scope and an agreed plan before work begins."
+    },
+    {
+      "heading": "Common questions about inspections and SEP",
+      "body": "Short answers before the first call.",
+      "questions": [
+        {
+          "question": "When is an electrical inspection needed?",
+          "answer": "After new work or a major change, before a sale or handover, and at regular intervals set by building rules. We tell you which applies to your property."
+        },
+        {
+          "question": "Does the electrician have SEP qualifications for this scope?",
+          "answer": "Yes. Before booking, we confirm the assigned electrician holds SEP qualifications for that scope."
+        },
+        {
+          "question": "Will I receive a protocol?",
+          "answer": "We agree the required measurements and documentation with the scope."
+        },
+        {
+          "question": "What does it cost and how long does it take?",
+          "answer": "We confirm price and schedule after reviewing the property and work."
+        },
+        {
+          "question": "What about warranty?",
+          "answer": "Its terms are set out in writing before work starts."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-installations.webp",
+    "alt": "Electrician working on a home installation"
+  },
+  "cta": {
+    "label": "Ask about wiring",
+    "href": "/contact/"
+  }
+}

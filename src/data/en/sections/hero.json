@@ -1,0 +1,39 @@
+{
+  "title": "Electrical work with a clear plan.",
+  "description": "New installations, upgrades, solar or an EV charger. We look at the building and agree the scope first, then install and hand over a measurement report.",
+  "primaryCta": {
+    "label": "See our services",
+    "href": "/services/"
+  },
+  "secondaryCta": {
+    "label": "Tell us about your project",
+    "href": "/contact/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average rating on Google"
+  },
+  "image": {
+    "src": "/images/volta/hero-electrician.webp",
+    "alt": "Electrician preparing a residential electrical installation",
+    "placeholder": "Electrician at work in a modern home."
+  },
+  "facts": [
+    {
+      "title": "SEP qualifications",
+      "text": "E and D up to 1 kV"
+    },
+    {
+      "title": "Measurement report",
+      "text": "after every installation"
+    },
+    {
+      "title": "Emergency call-outs",
+      "text": "on call 7 days a week"
+    },
+    {
+      "title": "Wrocław and nearby",
+      "text": "travel up to 30 km"
+    }
+  ]
+}

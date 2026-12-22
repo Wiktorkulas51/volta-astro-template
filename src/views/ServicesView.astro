@@ -1,0 +1,26 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHero from '@components/ui/molecules/PageHero.astro';
+import ServicesTable from '@components/ui/sections/ServicesTable.astro';
+import CircuitProcess from '@components/ui/sections/CircuitProcess.astro';
+import CtaPanel from '@components/ui/sections/CtaPanel.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { servicesPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
+  <PageHero
+    variant="banner"
+    title={servicesPage.title}
+    pageLabel={servicesPage.label}
+    description={servicesPage.lead}
+    primaryAction={servicesPage.cta}
+    image={{ src: servicesPage.heroImage?.src, alt: servicesPage.heroImage?.alt ?? '' }}
+    imagePlaceholder="Photo slot, 21:9. Wide view of finished work, calm area on the left for the title."
+  />
+  <ServicesTable id="services-list" showHead={false} />
+  <CircuitProcess />
+  <CtaPanel />
+</Layout>

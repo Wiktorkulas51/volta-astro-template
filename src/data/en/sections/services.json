@@ -1,0 +1,94 @@
+{
+  "title": "One team for the systems your property depends on.",
+  "description": "From core electrical work to renewable energy and home controls, explore the areas we can plan together.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Home electrical installations",
+      "description": "Plan circuits, sockets, lighting and distribution boards for a new build or renovation.",
+      "href": "/services/electrical-installations/",
+      "image": {
+        "src": "/images/volta/service-installations.webp",
+        "alt": "Home electrical installations at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes being built or renovated"
+    },
+    {
+      "title": "Inspections and measurements",
+      "description": "Arrange a review, required measurements and clear documentation for your installation.",
+      "href": "/services/electrical-installations/",
+      "image": {
+        "src": "/images/volta/service-inspections.webp",
+        "alt": "Inspections and measurements at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes, flats and premises before handover"
+    },
+    {
+      "title": "Solar panels",
+      "description": "Size a solar system around your energy use, roof and available connection capacity.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-solar.webp",
+        "alt": "Solar panels at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes with roof or ground space for panels"
+    },
+    {
+      "title": "Energy storage",
+      "description": "Match battery storage to your installation, usage profile and solar plans.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-storage.webp",
+        "alt": "Energy storage at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes with solar or planning it"
+    },
+    {
+      "title": "EV charging",
+      "description": "Add convenient home charging with a supply and protection plan suited to your property.",
+      "href": "/services/solar-and-storage/",
+      "image": {
+        "src": "/images/volta/service-ev.webp",
+        "alt": "EV charging at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes with a garage, small fleets"
+    },
+    {
+      "title": "Smart home",
+      "description": "Bring lighting, blinds and selected systems into one intuitive control plan.",
+      "href": "/services/smart-home-and-emergency/",
+      "image": {
+        "src": "/images/volta/service-smart-home.webp",
+        "alt": "Smart home at a residential or business property",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Homes planning a renovation"
+    },
+    {
+      "title": "Electrical emergency support",
+      "description": "Describe the fault and we will confirm safe next steps, availability and response timing.",
+      "href": "/services/smart-home-and-emergency/",
+      "image": {
+        "src": "/images/volta/about-workshop.webp",
+        "alt": "Tools, cables and a meter ready for a fault call-out",
+        "placeholder": "Electrical work in a home or business."
+      },
+      "audience": "Any building with a sudden fault",
+      "urgent": true
+    }
+  ],
+  "columns": {
+    "service": "Service",
+    "audience": "Who it is for",
+    "scope": "What it covers",
+    "more": "Details"
+  }
+}

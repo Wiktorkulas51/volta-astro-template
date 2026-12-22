@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services/",
+      "children": [
+        {
+          "label": "Installations and inspections",
+          "href": "/services/electrical-installations/"
+        },
+        {
+          "label": "Solar, storage and EV",
+          "href": "/services/solar-and-storage/"
+        },
+        {
+          "label": "Smart home and emergency support",
+          "href": "/services/smart-home-and-emergency/"
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Ask for a quote",
+    "href": "/contact/",
+    "hoverLabel": "Plan the next step"
+  },
+  "aria": {
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuExpand": "Expand services",
+    "navMain": "Main navigation",
+    "drawer": "Navigation menu",
+    "language": "Language"
+  },
+  "emergency": {
+    "label": "Emergency",
+    "note": "on call 7 days a week"
+  }
+}

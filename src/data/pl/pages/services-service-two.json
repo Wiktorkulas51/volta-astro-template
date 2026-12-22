@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Fotowoltaika, magazyny energii i ładowarki EV | Volta Instalacje",
+    "description": "Zaplanuj fotowoltaikę, magazyn energii i ładowanie auta jako jeden system. Sprawdź, co wpływa na dobór instalacji."
+  },
+  "label": "Fotowoltaika, magazyny i EV",
+  "tagline": "Produkcja, magazynowanie i ładowanie w jednym planie",
+  "title": "Zaprojektuj system energii jako całość.",
+  "lead": "Fotowoltaika, magazyn domowy i ładowarka EV powinny odpowiadać na sposób, w jaki budynek zużywa energię. Zaczynamy od potrzeb, istniejącej instalacji i warunków na miejscu, a potem ustalamy zakres i kolejne kroki.",
+  "sections": [
+    {
+      "heading": "Fotowoltaika i projekt instalacji",
+      "body": "Sprawdzamy zużycie energii, kierunek i stan dachu, zacienienie, dostępną moc przyłączeniową oraz planowane miejsce falownika i zabezpieczeń. Projekt określa proponowane urządzenia, zakres montażu i czynności potrzebne przed przyłączeniem. Przewidywaną produkcję oblicza się dla konkretnego budynku i systemu, nie na podstawie uniwersalnego pakietu."
+    },
+    {
+      "heading": "Magazyn energii i ładowanie samochodu",
+      "body": "Magazyn pomaga dopasować produkcję do zużycia, a ładowarka EV zwiększa obciążenie instalacji. Sprawdzamy profil zużycia, dostępną moc, samochód i sposób ładowania, a następnie dobieramy kompatybilne urządzenia, zabezpieczenia i trasę przewodów. Zakres może połączyć trzy rozwiązania albo rozłożyć je na etapy. Przed pracami uzgadniamy urządzenia, obowiązki, termin i cenę."
+    },
+    {
+      "heading": "Częste pytania o dotacje i dokumenty",
+      "body": "Krótkie odpowiedzi przed pierwszą rozmową.",
+      "questions": [
+        {
+          "question": "Jak dobieramy moc fotowoltaiki?",
+          "answer": "Sprawdzamy zużycie, dach, moc przyłączeniową i miejsce urządzeń, a następnie przygotowujemy projekt dla budynku."
+        },
+        {
+          "question": "Czy magazyn lub ładowarkę można dodać później?",
+          "answer": "Tak, można zaplanować etapy, jeśli pozwalają na to instalacja i dostępna moc."
+        },
+        {
+          "question": "Ile kosztuje projekt i kiedy można zacząć?",
+          "answer": "Cenę i termin ustalamy po sprawdzeniu obiektu, urządzeń i zakresu."
+        },
+        {
+          "question": "Czy dotacja obniży koszt?",
+          "answer": "Mój Prąd i Czyste Powietrze mogą obejmować kwalifikujące się inwestycje na aktualnych zasadach. Sprawdź regulamin programu, ponieważ nabory i warunki się zmieniają; nie można zagwarantować przyznania środków ani kwoty."
+        },
+        {
+          "question": "Jakie dokumenty otrzymam?",
+          "answer": "Przed pracami ustalamy wymagane dokumenty przyłączeniowe, pomiarowe i odbiorowe."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-solar.webp",
+    "alt": "Panele fotowoltaiczne na dachu domu"
+  },
+  "cta": {
+    "label": "Zapytaj o fotowoltaikę",
+    "href": "/contact/"
+  }
+}

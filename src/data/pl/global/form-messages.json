@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Wyślij wiadomość",
+  "submittingLabel": "Wysyłam…",
+  "loadingTitle": "Wysyłanie",
+  "loadingMessage": "Wysyłam wiadomość…",
+  "successTitle": "Wiadomość wysłana",
+  "errorTitle": "Nie udało się wysłać",
+  "resetLabel": "Edytuj wiadomość",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy za wiadomość. Odpiszemy w dni robocze.",
+  "errorMessage": "Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń: +48 71 346 58 20.",
+  "networkError": "Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.",
+  "privacyNote": "Nie podawaj w wiadomości danych wrażliwych.",
+  "privacyLinkLabel": "polityce prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Napisz do nas",
+  "intro": "Opisz, co planujesz. Odpowiadamy w dni robocze.",
+  "endpoint": "",
+  "demoMessage": "Dziękujemy. Jeśli sprawa jest pilna, zadzwoń: +48 71 346 58 20.",
+  "validation": {
+    "required": "Uzupełnij to pole.",
+    "email": "Wpisz poprawny adres e-mail.",
+    "invalid": "Sprawdź wartość w tym polu."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Temat",
+    "placeholder": "Wybierz temat",
+    "otherOption": "Inny temat"
+  },
+  "rodoConsent": "Wysyłając wiadomość, akceptujesz zasady opisane w",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Jan Kowalski",
+      "autoComplete": "off"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon (opcjonalnie)",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "off"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "jan@poczta.pl",
+      "autoComplete": "off"
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Dom 140 m², wymiana rozdzielnicy i nowe obwody w kuchni. Termin: wiosna.",
+      "rows": 5
+    }
+  ]
+}

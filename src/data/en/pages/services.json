@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Electrical services in Wrocław | Volta Instalacje",
+    "description": "Electrical installations and measurements, solar panels, batteries, EV chargers, smart home controls and urgent fault diagnosis."
+  },
+  "label": "Services",
+  "tagline": "One clear plan for electrical work",
+  "title": "Electrical services for homes, businesses and energy systems.",
+  "lead": "Whether you are renovating, planning solar panels or troubleshooting an electrical fault, start with a clear conversation about the property and the result you need. Choose a service area to see what the work can include.",
+  "sections": [
+    {
+      "heading": "Installations and measurements",
+      "body": "Plan electrical work for a new home, renovation, office or service premises. Discuss circuit layout, equipment, inspections and measurement documentation for the agreed scope."
+    },
+    {
+      "heading": "Solar, storage and EV charging",
+      "body": "Connect generation, battery storage and vehicle charging in a design based on the building, electrical capacity and how you use energy. Any potential funding depends on current programme rules and individual eligibility."
+    },
+    {
+      "heading": "Smart home and urgent help",
+      "body": "Choose practical controls for lighting, blinds and selected systems, or ask about the next step when an electrical fault appears. Availability and response time are confirmed for each request."
+    },
+    {
+      "heading": "Clear scope before work begins",
+      "body": "We review the site and requirements, then agree what is included, the expected sequence, price and timing. Qualifications, measurements, documentation and warranty terms are confirmed for the actual job."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/project-energy.webp",
+    "alt": "House with solar panels on the roof and an energy storage unit in the garage"
+  },
+  "cta": {
+    "label": "Ask for a quote",
+    "href": "/contact/"
+  }
+}

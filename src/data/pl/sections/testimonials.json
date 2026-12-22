@@ -1,0 +1,24 @@
+{
+  "title": "Co mówią o nas klienci.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnia ocen klientów w Google"
+  },
+  "items": [
+    {
+      "quote": "Zespół najpierw dopytał, jak korzystamy z domu, a potem jasno wyjaśnił proponowane zmiany.",
+      "author": "Anna, Wrocław Krzyki",
+      "role": "Dom jednorodzinny, wymiana instalacji"
+    },
+    {
+      "quote": "Przed rozpoczęciem wiedzieliśmy, co obejmuje zakres i jaki będzie kolejny krok. Odbiór był zrozumiały.",
+      "author": "Marek, Oleśnica",
+      "role": "Fotowoltaika z magazynem energii"
+    },
+    {
+      "quote": "Instalację zaplanowano z myślą o remoncie, dzięki czemu kolejne etapy dobrze się połączyły.",
+      "author": "Biuro rachunkowe, Wrocław",
+      "role": "Lokal usługowy, modernizacja instalacji"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+---
+// Why: FAQ odpowiada na pytania, które blokują pierwszy telefon. Pytania są wierszami tej samej siatki,
+// a natywne <details> działa bez JS i z klawiatury. data-accordion daje płynne rozwijanie (accordion.css),
+// a wspólne name zostawia otwarte jedno pytanie naraz.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+const { faq } = getContent(getLocale(Astro));
+---
+
+<section class="vfaq v-tone-page v-rails v-section" aria-labelledby="vfaq-title">
+  <div class="ui-container vfaq__grid grid gap-10 min-[64rem]:grid-cols-4 min-[64rem]:gap-0">
+    <div class="vfaq__intro grid content-start gap-6 px-(--v-cell-pad) min-[64rem]:col-[1/3]">
+      <h2 id="vfaq-title" class="v-h2 vfaq__title">{faq.title}</h2>
+      <p class="v-lead v-muted">{faq.description}</p>
+      <div class="vfaq__links grid justify-items-start gap-5 pt-2">
+        <a href={formatInternalLink(faq.cta.href)} class="v-link">{faq.cta.label}<VoltGlyph name="arrow" /></a>
+      </div>
+    </div>
+
+    <div class="vfaq__list min-[64rem]:col-[3/5]" data-accordion>
+      {faq.items.map((item, index) => (
+        <details class="vfaq__item" name="vfaq" open={index === 0}>
+          <summary class="vfaq__question flex cursor-pointer [list-style:none] items-center justify-between gap-6 px-(--v-cell-pad) py-[1.375rem] font-heading text-[clamp(1.375rem,1.15rem+0.7vw,1.75rem)] leading-[1.1] font-bold">
+            <span>{item.question}</span>
+            <span class="vfaq__toggle grid size-10 flex-none place-items-center rounded-(--ui-radius-md) border border-(--v-line)" aria-hidden="true"><VoltGlyph name="plus" /></span>
+          </summary>
+          <p class="vfaq__answer m-0 max-w-[40rem] py-0 pb-6 pl-(--v-cell-pad) pr-[calc(var(--v-cell-pad)_+_3.5rem)] text-[1rem] leading-[1.65] text-brand-dark/80">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .vfaq__list { border-bottom: 1px solid var(--v-line); }
+  .vfaq__item { border-top: 1px solid var(--v-line); }
+  .vfaq__question::-webkit-details-marker { display: none; }
+  .vfaq__question:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 4px; }
+  .vfaq__toggle {
+    transition: background-color 250ms ease, border-color 250ms ease;
+  }
+  .vfaq__toggle .v-glyph { transition: transform 350ms var(--v-ease); }
+  .vfaq__question:hover .vfaq__toggle { border-color: var(--color-brand-dark); }
+  .vfaq__question > span:first-child { transition: transform 450ms var(--v-ease); }
+  .vfaq__question:hover > span:first-child { transform: translateX(0.375rem); }
+  .vfaq__item[open] .vfaq__toggle { background: var(--color-brand-accent); border-color: var(--color-brand-accent); }
+  .vfaq__item[open] .vfaq__toggle .v-glyph { transform: rotate(45deg); }
+  .vfaq__answer {
+    transition: transform 450ms var(--v-ease);
+  }
+  .vfaq__item:not([open]) .vfaq__answer { transform: translateY(-0.5rem); }
+
+  @media (min-width: 64rem) {
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vfaq__toggle, .vfaq__toggle .v-glyph, .vfaq__answer, .vfaq__question > span:first-child { transition: none; }
+  }
+</style>

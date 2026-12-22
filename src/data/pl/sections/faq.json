@@ -1,0 +1,26 @@
+{
+  "title": "Najczęstsze pytania przed rozmową",
+  "description": "Krótko o wycenie, pomiarach, dotacjach i awariach. Jeśli Twojego pytania tu nie ma, zadzwoń albo napisz.",
+  "items": [
+    {
+      "question": "Jak przygotować się do wyceny?",
+      "answer": "Wystarczy rodzaj budynku, miejscowość, opis prac i preferowany termin. Jeśli masz rzut lub projekt, przyda się przy oględzinach."
+    },
+    {
+      "question": "Czy zajmujecie się pomiarami?",
+      "answer": "Tak, w zakresie uzgodnionym przed pracą. Wymagane pomiary i protokół zależą od rodzaju prac i kwalifikacji osoby, która je wykonuje."
+    },
+    {
+      "question": "Czy pomagacie sprawdzić możliwości dofinansowania?",
+      "answer": "Pomagamy zrozumieć wymagania techniczne. Warunki programów zmieniają się, więc aktualne zasady sprawdź u organizatora programu."
+    },
+    {
+      "question": "Jak wygląda kontakt w sprawie awarii?",
+      "answer": "Zadzwoń i podaj miejscowość oraz objawy usterki. Powiemy, czy i kiedy możemy przyjechać. Przy zagrożeniu życia dzwoń pod 112."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o swój zakres",
+    "href": "/contact/"
+  }
+}

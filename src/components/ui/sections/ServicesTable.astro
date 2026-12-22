@@ -1,0 +1,198 @@
+---
+// Why: usługi elektryka porównuje się jak parametry, nie jak kafelki. Tabela ma kolumny zgodne z liniami siatki:
+// usługa, dla kogo, co obejmuje i zdjęcie z przejściem dalej. Każdy wiersz ma węzeł na lewej linii, jak punkt pomiarowy na przewodzie.
+// Pogotowie to inna sytuacja niż planowana praca, więc jego wiersz jest ciemny. Numer stoi w pasku i w pasie awarii,
+// więc tabela go nie powtarza.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+interface Props {
+  id?: string;
+  showHead?: boolean;
+}
+
+const { id = 'uslugi', showHead = true } = Astro.props;
+const { services } = getContent(getLocale(Astro));
+const columns = services.columns;
+---
+
+<section id={id} class:list={['vsvc v-tone-page v-rails v-section', !showHead && 'v-section--under-media']} aria-labelledby={showHead ? `${id}-title` : undefined}>
+  <div class="ui-container">
+    {showHead && (
+      <header class="v-plate">
+        <h2 id={`${id}-title`} class="v-h2">{services.title}</h2>
+        <div class="v-plate__row">
+          <p class="v-lead v-muted">{services.description}</p>
+          <a href={formatInternalLink(services.link.href)} class="v-link">{services.link.label}<VoltGlyph name="arrow" /></a>
+        </div>
+      </header>
+    )}
+
+    <div class="vsvc__table" role="table" aria-label={services.title}>
+      {columns && (
+        <div class="vsvc__row vsvc__row--head relative gap-[0.875rem_1rem] border-t border-t-(--v-line) py-5 px-(--v-cell-pad) min-[64rem]:items-center min-[64rem]:gap-0 min-[64rem]:px-0 min-[64rem]:py-3" role="row">
+          <span role="columnheader" class="v-field-label">{columns.service}</span>
+          <span role="columnheader" class="v-field-label">{columns.audience}</span>
+          <span role="columnheader" class="v-field-label">{columns.scope}</span>
+          <span role="columnheader" class="v-field-label"><span class="sr-only">{columns.more}</span></span>
+        </div>
+      )}
+      {services.items.map((item) => (
+        <div class:list={['vsvc__row relative gap-[0.875rem_1rem] border-t border-t-(--v-line) py-5 px-(--v-cell-pad) min-[64rem]:items-center min-[64rem]:gap-0 min-[64rem]:px-0 min-[64rem]:py-3', item.urgent && 'vsvc__row--urgent']} role="row">
+          <span class="vsvc__node v-node" aria-hidden="true"></span>
+          <div role="cell" class="vsvc__cell vsvc__cell--name self-center min-[64rem]:px-(--v-cell-pad)">
+            <h3 class="v-h3 vsvc__name">
+              <a href={formatInternalLink(item.href)} class="vsvc__link">{item.title}</a>
+            </h3>
+          </div>
+          <div role="cell" class="vsvc__cell vsvc__cell--audience text-[0.9375rem] leading-[1.55] text-brand-dark/80 min-[64rem]:px-(--v-cell-pad)">
+            {columns && <span class="v-field-label vsvc__mobile-label mb-0.5">{columns.audience}</span>}
+            {item.audience}
+          </div>
+          <div role="cell" class="vsvc__cell vsvc__cell--scope text-[0.9375rem] leading-[1.55] text-brand-dark/80 min-[64rem]:px-(--v-cell-pad)">
+            {columns && <span class="v-field-label vsvc__mobile-label mb-0.5">{columns.scope}</span>}
+            {item.description}
+          </div>
+          <div role="cell" class="vsvc__cell vsvc__cell--media min-[64rem]:mx-(--v-cell-pad)">
+            {item.image?.src && (
+              <img src={item.image.src} alt="" width="480" height="240" loading="lazy" decoding="async" class="vsvc__thumb" />
+            )}
+            <span class="vsvc__go" aria-hidden="true"><VoltGlyph name="arrow" /></span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style is:global>
+  /* Tabela kończy sekcję: kolejna sekcja zaczyna się od własnej linii, bez pustego pasa siatki pod ostatnim wierszem. */
+  .vsvc.v-section { padding-bottom: 0; }
+  .v-plate + .vsvc__table > .vsvc__row:first-child { border-top: 0; }
+
+  .vsvc__row {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "media name"
+      "aud aud"
+      "scope scope";
+    transition: background-color 250ms ease;
+  }
+  .vsvc__row--head { display: none; }
+
+  /* Węzeł siedzi dokładnie na lewej linii siatki, jak punkt pomiarowy na przewodzie. */
+  .vsvc__node {
+    display: none;
+    position: absolute;
+    left: calc(-0.3125rem + 0.5px);
+    top: 2.25rem;
+    --v-node-fill: var(--color-brand-light);
+    color: color-mix(in oklab, var(--color-brand-dark) 45%, transparent);
+    transition: color 250ms ease, background-color 250ms ease;
+  }
+
+  .vsvc__cell--name { grid-area: name; }
+  .vsvc__name { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); }
+  .vsvc__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Cały wiersz jest klikalny, a link w nazwie zostaje jedynym elementem w kolejności tabulacji. */
+  .vsvc__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .vsvc__link:focus-visible { outline: none; }
+  .vsvc__row:has(.vsvc__link:focus-visible) { outline: 2px solid var(--color-brand-dark); outline-offset: -2px; }
+
+  .vsvc__cell--audience { grid-area: aud; }
+  .vsvc__cell--scope { grid-area: scope; }
+
+  .vsvc__cell--media {
+    grid-area: media;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ui-radius-md);
+  }
+  .vsvc__thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 700ms var(--v-ease);
+  }
+  .vsvc__go {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-surface);
+    transition: background-color 250ms ease;
+  }
+
+
+  /* Tło wiersza przykryłoby linie siatki, więc pod hoverem wiersz sam rysuje te same linie co sekcja:
+     krawędzie, a od 1024 px także środek arkusza. */
+  .vsvc__row {
+    --vsvc-lines:
+      linear-gradient(var(--v-line), var(--v-line)) 0 0 / 1px 100% no-repeat,
+      linear-gradient(var(--v-line), var(--v-line)) 100% 0 / 1px 100% no-repeat;
+  }
+  .vsvc__row:not(.vsvc__row--head):hover { background: var(--vsvc-lines), var(--color-surface); }
+  .vsvc__row:hover .vsvc__thumb { transform: scale(1.04); }
+  .vsvc__row:hover .vsvc__go { background: var(--color-brand-accent); }
+  .vsvc__row:hover .vsvc__go .v-glyph { animation: v-arrow-through 650ms var(--v-ease); }
+  .vsvc__row:hover .vsvc__node { color: var(--color-brand-dark); --v-node-fill: var(--color-brand-accent); }
+
+  .vsvc__row--urgent {
+    --v-line: var(--v-line-dark);
+    background: var(--vsvc-lines), var(--color-brand-dark);
+    color: var(--color-on-primary);
+  }
+  .vsvc__row--urgent .vsvc__cell--audience,
+  .vsvc__row--urgent .vsvc__cell--scope { color: color-mix(in oklab, var(--color-on-primary) 78%, transparent); }
+  .vsvc__row--urgent .vsvc__go { color: var(--color-brand-dark); }
+  .vsvc__row--urgent .vsvc__node { --v-node-fill: var(--color-brand-accent); color: var(--color-brand-accent); }
+  .vsvc__row.vsvc__row--urgent:hover { background: var(--vsvc-lines), var(--color-brand-primary); }
+  .vsvc__row--urgent:hover .vsvc__node { color: var(--color-brand-accent); }
+
+  @media (min-width: 64rem) {
+    /* Kolumny tabeli leżą na liniach siatki: nazwa, dla kogo, zakres i zdjęcie usługi. */
+    .vsvc__row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas: "name aud scope media";
+    }
+    .vsvc__row--head {
+      display: grid;
+      grid-template-areas: none;
+      padding-block: 0.875rem;
+    }
+    .vsvc__row--head > span { padding-inline: var(--v-cell-pad); }
+    .vsvc__node { display: block; top: 50%; margin-top: -0.3125rem; }
+    .vsvc__mobile-label { display: none; }
+    .vsvc__row {
+      --vsvc-lines:
+        linear-gradient(var(--v-line), var(--v-line)) 0 0 / 1px 100% no-repeat,
+        linear-gradient(var(--v-line), var(--v-line)) 50% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--v-line), var(--v-line)) 100% 0 / 1px 100% no-repeat;
+    }
+    /* Na zdjęciach 3:2 twarze są w górnej części kadru, a środek 21:9 je ucina. */
+    .vsvc__thumb { aspect-ratio: 21 / 9; object-position: 50% 10%; }
+    .vsvc__go { display: grid; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vsvc__row, .vsvc__go, .vsvc__node, .vsvc__thumb { transition: none; }
+    .vsvc__go .v-glyph { animation: none !important; }
+  }
+</style>

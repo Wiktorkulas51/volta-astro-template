@@ -1,0 +1,22 @@
+{
+  "title": "From plan to test report.",
+  "description": "We make the scope, schedule and responsibilities clear before work begins, and at handover we pass on the documents agreed for that work.",
+  "steps": [
+    {
+      "title": "Tell us what you need",
+      "description": "Share the property type, current installation, equipment and the result you are aiming for. We will ask the questions that help define a practical scope."
+    },
+    {
+      "title": "Review the site and agree the plan",
+      "description": "We assess the installation and constraints, then set out the work, equipment, price and timing. We confirm the assigned person’s relevant qualifications and any measurements or documents required."
+    },
+    {
+      "title": "Complete the work and explain the result",
+      "description": "We carry out the agreed work, complete the checks included in the scope and explain the system at handover. Any protocol and warranty terms are provided as agreed."
+    }
+  ],
+  "finish": {
+    "title": "Test report",
+    "description": "At handover you receive the check results and the documents we agreed for this scope of work."
+  }
+}

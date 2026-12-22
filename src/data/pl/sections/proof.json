@@ -1,0 +1,47 @@
+{
+  "title": "Na końcu dostajesz protokół, a nie tylko gotową instalację.",
+  "description": "Przed odbiorem mierzymy instalację i opisujemy wyniki w protokole. Wiesz, co zostało sprawdzone, i masz dokument do odbioru budynku albo dla ubezpieczyciela.",
+  "image": {
+    "src": "/images/volta/team.webp",
+    "alt": "Zespół Volta Instalacje planuje prace elektryczne",
+    "placeholder": "Elektrycy omawiają kolejny etap prac."
+  },
+  "stats": [
+    {
+      "value": "7",
+      "label": "powiązanych obszarów usług"
+    },
+    {
+      "value": "3",
+      "label": "kroki od rozmowy do odbioru"
+    },
+    {
+      "value": "1",
+      "label": "uzgodniony zakres przed startem"
+    }
+  ],
+  "report": {
+    "title": "Protokół pomiarów",
+    "meta": "Dom jednorodzinny, Wrocław Krzyki, 14 października 2026",
+    "rows": [
+      {
+        "label": "Rezystancja izolacji obwodów",
+        "value": "wynik pozytywny"
+      },
+      {
+        "label": "Ciągłość przewodów ochronnych",
+        "value": "wynik pozytywny"
+      },
+      {
+        "label": "Impedancja pętli zwarcia",
+        "value": "wynik pozytywny"
+      },
+      {
+        "label": "Wyłączniki różnicowoprądowe",
+        "value": "sprawdzone"
+      }
+    ],
+    "footnote": "Pełny protokół zawiera zmierzone wartości, numery użytych mierników i podpis osoby z uprawnieniami SEP.",
+    "label": "Protokół nr 118/2026"
+  }
+}

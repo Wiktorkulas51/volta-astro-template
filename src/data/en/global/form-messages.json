@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Send message",
+  "submittingLabel": "Sending…",
+  "loadingTitle": "Sending",
+  "loadingMessage": "Sending your message…",
+  "successTitle": "Message sent",
+  "errorTitle": "Could not send",
+  "resetLabel": "Edit message",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you for your message. We will reply on working days.",
+  "errorMessage": "We could not send your message. Please try again or call +48 71 346 58 20.",
+  "networkError": "No connection to the server. Check your internet and try again.",
+  "privacyNote": "Please do not include sensitive data in your message.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Write to us",
+  "intro": "Tell us what you are planning. We reply on working days.",
+  "endpoint": "",
+  "demoMessage": "Thank you. If it is urgent, please call +48 71 346 58 20.",
+  "validation": {
+    "required": "Fill in this field.",
+    "email": "Enter a valid e-mail address.",
+    "invalid": "Check the value in this field."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Topic",
+    "placeholder": "Choose a topic",
+    "otherOption": "Another topic"
+  },
+  "rodoConsent": "By sending a message, you accept the rules described in the",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "John Smith",
+      "autoComplete": "off"
+    },
+    {
+      "name": "phone",
+      "label": "Phone (optional)",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "off"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "john@mail.com",
+      "autoComplete": "off"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "House of 140 m², new fuse board and new circuits in the kitchen. Timing: spring.",
+      "rows": 5
+    }
+  ]
+}

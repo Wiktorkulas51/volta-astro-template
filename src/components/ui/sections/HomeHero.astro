@@ -1,0 +1,148 @@
+---
+// Why: on desktop the hero splits along the centre line of the page grid: the headline stands on the light
+// sheet in the left half and the photo bleeds from that line to the screen edge, so no text sits on the photo.
+// The facts bar below uses the same cells as the page grid. Phone and tablet stack the photo above the text.
+import VoltButton from '@components/ui/atoms/VoltButton.astro';
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import type { GlyphName } from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+const { hero } = getContent(getLocale(Astro));
+const facts = hero.facts ?? [];
+const factIcons: GlyphName[] = ['shield', 'report', 'phone', 'pin'];
+---
+
+<section class="vhero">
+  <div class="vhero__stage v-rails v-rails--edges">
+    <img
+      class="vhero__image"
+      src={hero.image.src}
+      alt={hero.image.alt}
+      width="1536"
+      height="1024"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="ui-container vhero__content relative grid gap-7 pt-9 pb-11 *:px-(--v-cell-pad) min-[64rem]:grid-cols-4 min-[64rem]:content-center min-[64rem]:gap-0 min-[64rem]:py-[clamp(2.5rem,1rem+3vw,4.5rem)]">
+      <!-- Height-aware desktop size keeps four lines inside the stage on short laptop screens. -->
+      <h1 class="vhero__title m-0 max-w-[11ch] font-heading font-bold text-[clamp(3.25rem,1.4rem+7.4vw,8.25rem)] leading-[0.86] tracking-[-0.015em] text-balance min-[64rem]:col-[1/3] min-[64rem]:row-[1] min-[64rem]:max-w-[10ch] min-[64rem]:text-[clamp(3.75rem,min(1rem+6.2vw,12.5svh),8rem)]">{hero.title}</h1>
+      <div class="vhero__aside grid max-w-[30rem] gap-6 min-[64rem]:col-[1/3] min-[64rem]:row-[2] min-[64rem]:max-w-[min(30rem,40vw)] min-[64rem]:pt-8">
+        <p class="vhero__lead m-0 text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-[1.6] text-brand-dark/80">{hero.description}</p>
+        <div class="vhero__actions flex flex-wrap items-center gap-[1rem_1.75rem]">
+          <VoltButton href={hero.secondaryCta.href} variant="ink">{hero.secondaryCta.label}</VoltButton>
+          <a href={formatInternalLink(hero.primaryCta.href)} class="v-link">{hero.primaryCta.label}<VoltGlyph name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {facts.length > 0 && (
+    <div class="vhero__facts v-tone-ink v-rails v-rails--cells">
+      <ul class="ui-container vhero__facts-grid">
+        {facts.map((fact, index) => (
+          <li class="vhero__fact">
+            <span class="vhero__fact-icon"><VoltGlyph name={factIcons[index] ?? 'check'} /></span>
+            <span>
+              <strong class="vhero__fact-title">{fact.title}</strong>
+              <span class="vhero__fact-text">{fact.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style is:global>
+  .vhero {
+    padding-top: var(--site-header-height, 4.5rem);
+    background: var(--color-brand-dark);
+  }
+
+  .vhero__stage {
+    --v-line: color-mix(in oklab, var(--color-brand-dark) 12%, transparent);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-brand-light);
+    color: var(--color-brand-dark);
+  }
+
+  /* Na telefonie zdjęcie jest osobnym kadrem nad tekstem, bo postać zajmuje środek obrazu. */
+  .vhero__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 68% 30%;
+  }
+
+  .vhero__facts-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--v-cols), minmax(0, 1fr));
+    margin-block: 0;
+    list-style: none;
+  }
+  .vhero__fact {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    padding: 1.25rem var(--v-cell-pad) 1.375rem;
+  }
+  .vhero__fact:nth-child(n + 3) { border-top: 1px solid var(--v-line); }
+  .vhero__fact-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand-accent) 55%, transparent);
+    border-radius: var(--ui-radius-md);
+    color: var(--color-brand-accent);
+  }
+  .vhero__fact-title {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .vhero__fact-text {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: color-mix(in oklab, var(--color-on-primary) 62%, transparent);
+  }
+
+  @media (max-width: 63.99rem) {
+    .vhero__fact:nth-child(even) { border-left: 1px solid var(--v-line); }
+  }
+
+  /* Na telefonie komórka ma ok. 170 px, więc ikona stoi nad tekstem, a nie obok niego. */
+  @media (max-width: 47.99rem) {
+    .vhero__stage { position: relative; }
+    .vhero__fact { flex-direction: column; gap: 0.75rem; }
+  }
+
+  @media (min-width: 64rem) {
+    .vhero__stage {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      min-height: clamp(36rem, calc(100svh - var(--site-header-height, 4.5rem) - 5.75rem), 54rem);
+    }
+    /* The photo starts on the centre rail, so the rail reads as the seam between sheet and photo. */
+    .vhero__image {
+      position: absolute;
+      inset: 0 0 0 50%;
+      z-index: 0;
+      width: 50%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: 86% 18%;
+    }
+    .vhero__fact:nth-child(n + 3) { border-top: 0; }
+  }
+</style>

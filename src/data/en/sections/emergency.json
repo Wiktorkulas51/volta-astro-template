@@ -1,0 +1,18 @@
+{
+  "title": "Electrical fault?",
+  "items": [
+    {
+      "title": "Safety first",
+      "text": "Do not touch damaged cables or sockets. In case of fire or danger to life, call 112."
+    },
+    {
+      "title": "Response time",
+      "text": "Depends on crew availability and location. We confirm it on the phone before anyone sets off."
+    }
+  ],
+  "phoneLabel": "Fault line",
+  "formCta": {
+    "label": "Describe the fault in the form",
+    "href": "/contact/"
+  }
+}

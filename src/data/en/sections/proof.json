@@ -1,0 +1,47 @@
+{
+  "title": "You get a measurement report, not just a finished installation.",
+  "description": "Before handover we test the installation and record the results in a report. You know what was checked and you have a document for building acceptance or your insurer.",
+  "image": {
+    "src": "/images/volta/team.webp",
+    "alt": "Volta Instalacje team preparing electrical work",
+    "placeholder": "Electricians planning the next stage of work."
+  },
+  "stats": [
+    {
+      "value": "7",
+      "label": "connected service areas"
+    },
+    {
+      "value": "3",
+      "label": "steps from brief to handover"
+    },
+    {
+      "value": "1",
+      "label": "agreed scope before work starts"
+    }
+  ],
+  "report": {
+    "title": "Measurement report",
+    "meta": "Detached house, Wrocław Krzyki, 14 October 2026",
+    "rows": [
+      {
+        "label": "Circuit insulation resistance",
+        "value": "pass"
+      },
+      {
+        "label": "Protective conductor continuity",
+        "value": "pass"
+      },
+      {
+        "label": "Fault loop impedance",
+        "value": "pass"
+      },
+      {
+        "label": "Residual current devices",
+        "value": "tested"
+      }
+    ],
+    "footnote": "The full report lists measured values, the meters used and the signature of a SEP certified electrician.",
+    "label": "Report no. 118/2026"
+  }
+}

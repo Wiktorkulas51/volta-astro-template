@@ -1,0 +1,14 @@
+{
+  "title": "Planujesz prace elektryczne? Porozmawiajmy.",
+  "description": "Opowiedz o budynku, planach i tym, co jest dla Ciebie najważniejsze. Ustalimy zakres i kolejne kroki przed rozpoczęciem prac.",
+  "cta": {
+    "label": "Omówmy Twój projekt",
+    "href": "/contact/"
+  },
+  "pointsTitle": "Na start wystarczy",
+  "points": [
+    "Rodzaj budynku i miejscowość",
+    "Co chcesz zrobić lub co nie działa",
+    "Preferowany termin"
+  ]
+}

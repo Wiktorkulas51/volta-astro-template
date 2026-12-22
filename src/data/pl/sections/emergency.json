@@ -1,0 +1,18 @@
+{
+  "title": "Usterka instalacji?",
+  "items": [
+    {
+      "title": "Najpierw bezpieczeństwo",
+      "text": "Nie dotykaj uszkodzonych przewodów ani gniazd. Przy pożarze lub zagrożeniu życia dzwoń pod 112."
+    },
+    {
+      "title": "Czas reakcji",
+      "text": "Zależy od dostępności ekipy i miejsca. Potwierdzamy go w rozmowie, zanim ktoś wyjedzie."
+    }
+  ],
+  "phoneLabel": "Telefon w sprawie awarii",
+  "formCta": {
+    "label": "Opisz usterkę w formularzu",
+    "href": "/contact/"
+  }
+}

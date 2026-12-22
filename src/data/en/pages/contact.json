@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Contact Volta Instalacje | Discuss electrical work",
+    "description": "Tell us about an installation, energy project or electrical fault. Call +48 71 346 58 20 or write to biuro@volta-elektryk.pl."
+  },
+  "label": "Contact",
+  "tagline": "Tell us what you are planning",
+  "title": "Let’s talk about the work you have in mind.",
+  "lead": "Describe the property, the work you are considering and any timing constraints. A clear first conversation helps establish the right site review and next steps.",
+  "sections": [
+    {
+      "heading": "A useful first message",
+      "body": "Share whether the work is for a home or business, what is already installed and what result you need. For a fault, include the symptoms and when they began. Please do not include sensitive data in your message."
+    },
+    {
+      "heading": "What happens next",
+      "body": "We review the scope, arrange a site visit if needed and confirm who will do the work, the timing and the price. We reply on working days."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-inspections.webp",
+    "alt": "An electrician testing an isolated distribution board with a meter"
+  },
+  "contactCard": {
+    "title": "Contact details",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  }
+}

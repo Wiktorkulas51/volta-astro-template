@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "O Volta Instalacje | Instalacje elektryczne we Wrocławiu",
+    "description": "Przemyślane instalacje elektryczne, systemy energii i codzienna obsługa domów oraz firm."
+  },
+  "label": "O firmie",
+  "tagline": "Dobra praca zaczyna się od rozmowy",
+  "title": "Instalacje elektryczne dopracowane w szczegółach.",
+  "lead": "Zaczynamy od budynku, osób, które z niego korzystają, i efektu, na którym Ci zależy. Dzięki temu można zamienić ogólny pomysł w konkretny zakres, od jednego obwodu po zintegrowany system energii.",
+  "sections": [
+    {
+      "heading": "Plan dopasowany do budynku",
+      "body": "Każdy dom i lokal działa inaczej. Zanim zaproponujemy rozwiązanie, poznajemy obecną instalację, używane urządzenia i plany na przyszłość."
+    },
+    {
+      "heading": "Jasne ustalenia na każdym etapie",
+      "body": "Przed rozpoczęciem uzgadniamy zakres, kolejność prac, dostęp do lokalu, cenę i termin. Przy pomiarach lub dokumentacji potwierdzamy, kto odpowiada za wykonanie i co otrzymasz po zakończeniu."
+    },
+    {
+      "heading": "Bezpieczeństwo i jakość wykonania",
+      "body": "Każdą pracę prowadzi elektryk z uprawnieniami SEP właściwymi dla zakresu. Pomiary, ubezpieczenie i warunki gwarancji potwierdzamy na piśmie przed startem."
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/about-team.webp",
+    "alt": "Troje elektryków omawia plan prac przy grafitowym busie przed domem pod Wrocławiem"
+  },
+  "cta": {
+    "label": "Zapytaj o wycenę",
+    "href": "/contact/"
+  },
+  "team": {
+    "title": "Ludzie, którzy przyjadą do Ciebie.",
+    "description": "Mała ekipa z jednym kierownikiem prac. Ta sama osoba ogląda budynek, ustala zakres i podpisuje protokół.",
+    "image": {
+      "src": "/images/volta/about-workshop.webp",
+      "alt": "Narzędzia, przewody i miernik przygotowane w warsztacie Volta Instalacje"
+    },
+    "people": [
+      {
+        "name": "Tomasz Wrona",
+        "role": "Właściciel, kierownik prac",
+        "detail": "Uprawnienia SEP E i D do 1 kV. Ogląda budynek, ustala zakres i wykonuje pomiary odbiorcze."
+      },
+      {
+        "name": "Michał Kos",
+        "role": "Elektryk, instalacje i rozdzielnice",
+        "detail": "Uprawnienia SEP E do 1 kV. Prowadzi montaż w domach i lokalach, od tras przewodów po rozdzielnicę."
+      },
+      {
+        "name": "Karolina Wrona",
+        "role": "Biuro, terminy i dokumenty",
+        "detail": "Umawia oględziny, pilnuje terminów i wysyła protokoły po odbiorze."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Na rynku",
+        "value": "od 2012 roku"
+      },
+      {
+        "label": "Ekipa",
+        "value": "4 elektryków z uprawnieniami SEP"
+      },
+      {
+        "label": "Zasięg",
+        "value": "Wrocław i 30 km wokół"
+      },
+      {
+        "label": "Ubezpieczenie",
+        "value": "OC działalności do 500 000 zł"
+      }
+    ]
+  }
+}

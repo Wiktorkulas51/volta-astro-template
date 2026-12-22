@@ -1,0 +1,283 @@
+/* Volta: struktura strony jako techniczna siatka. Sekcje na pełną szerokość, cienkie linie kolumn
+   wyznaczają podział treści, a komórki siatki trzymają się tych samych linii w każdej sekcji. */
+
+:root {
+  --v-cols: 2;
+  --v-line-light: color-mix(in oklab, var(--color-brand-dark) 11%, transparent);
+  --v-line-dark: color-mix(in oklab, var(--color-on-primary) 10%, transparent);
+  --v-line: var(--v-line-light);
+  --v-cell-pad: clamp(1rem, 0.6rem + 1vw, 1.75rem);
+  --v-section-py: clamp(4rem, 2.5rem + 3.6vw, 6.5rem);
+  --v-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 64rem) {
+  :root { --v-cols: 4; }
+}
+
+/* Ciemny i jasny ton sekcji. Linie siatki zawsze z tego samego tokenu, tylko z innym kryciem. */
+.v-tone-ink {
+  --v-line: var(--v-line-dark);
+  --v-bg: var(--color-brand-dark);
+  background: var(--color-brand-dark);
+  color: var(--color-on-primary);
+}
+.v-tone-page {
+  --v-line: var(--v-line-light);
+  --v-bg: var(--color-brand-light);
+  background: var(--color-brand-light);
+  color: var(--ui-text-on-light);
+}
+.v-tone-accent {
+  --v-line: color-mix(in oklab, var(--color-brand-dark) 22%, transparent);
+  --v-bg: var(--color-brand-accent);
+  background: var(--color-brand-accent);
+  color: var(--color-brand-dark);
+}
+
+/* Linie siatki jak na rysunku technicznym: krawędzie kontenera zawsze, a linie wewnętrzne tylko tam,
+   gdzie treść naprawdę stoi w komórkach. Linia nigdy nie przecina akapitu ani nagłówka.
+   Domyślnie (sekcje z podziałem tytuł i opis) krawędzie i środek arkusza.
+   --cells: pasy, tabele i kroki, w których każda ćwiartka ma własną treść.
+   --aside: treść w trzech kolumnach i boczna kolumna.  --edges: same krawędzie, np. na zdjęciu. */
+.v-rails {
+  position: relative;
+  isolation: isolate;
+}
+.v-rails::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: calc(min(100%, var(--spacing-container-max)) - 2 * var(--spacing-container-px));
+  transform: translateX(-50%);
+  border-inline: 1px solid var(--v-line);
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .v-rails::before {
+    background: linear-gradient(var(--v-line), var(--v-line)) 50% 0 / 1px 100% no-repeat;
+  }
+  .v-rails--cells::before {
+    background: linear-gradient(90deg, var(--v-line) 0 1px, transparent 1px) 0 0 / 25% 100% repeat-x;
+  }
+  .v-rails--aside::before {
+    background: linear-gradient(var(--v-line), var(--v-line)) 75% 0 / 1px 100% no-repeat;
+  }
+  .v-rails--edges::before { background: none; }
+}
+
+.v-section {
+  --v-pad-top: var(--v-section-py);
+  padding-block: var(--v-pad-top) var(--v-section-py);
+}
+/* Dwie jasne sekcje z rzędu dzieli linia zamiast podwójnego odstępu. */
+.v-tone-page.v-section + .v-tone-page.v-section {
+  --v-pad-top: calc(var(--v-section-py) * 0.7);
+  border-top: 1px solid var(--v-line);
+}
+
+/* Pod zdjęciem nagłówka podstrony treść zaczyna się blisko krawędzi zdjęcia; pełny odstęp sekcji
+   zostawiał tam pusty wiersz siatki. */
+.v-section.v-section--under-media { --v-pad-top: clamp(1.5rem, 1.1rem + 1.2vw, 2.5rem); }
+
+/* Sekcja z wierszami treści pod zdjęciem nagłówka podstrony: wiersze same niosą odstępy, a odstęp sekcji
+   między liniami siatki tworzył pusty wiersz arkusza nad pierwszą i pod ostatnią treścią. */
+.v-section--rows { padding-block: 0; }
+.v-section--rows .content-rows { border-bottom: 0; }
+.v-section--rows .content-rows__row:first-child { border-top: 0; }
+
+/* Tabliczka tytułowa sekcji: jak opis nad rysunkiem technicznym. Tytuł i pod nim krótki opis stoją na pełnej
+   szerokości arkusza, linie siatki zaczynają się dopiero pod kreską tabliczki, a po prawej stronie dolnego
+   rzędu jest działanie tej sekcji (link, strzałki), jeśli sekcja je ma. */
+.v-plate {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: calc(-1 * var(--v-pad-top, var(--v-section-py)));
+  padding-block: var(--v-pad-top, var(--v-section-py)) clamp(2rem, 1.4rem + 1.8vw, 3.25rem);
+  padding-inline: var(--v-cell-pad);
+  background: var(--v-bg);
+  border-bottom: 1px solid var(--v-line);
+}
+.v-plate .v-h2 { max-width: 15em; }
+.v-plate__row > .v-link { justify-self: start; }
+.v-plate__row {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 64rem) {
+  .v-plate__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+/* Nagłówki sekcji: wąski krój w dużej skali, ciasne interlinie jak na tabliczce znamionowej. */
+.v-h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.45rem + 3.6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  max-width: 9em;
+}
+.v-h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.125rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.v-lead {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.v-muted { color: color-mix(in oklab, currentColor 70%, transparent); }
+/* Nagłówek kolumny tabeli albo pola danych: krótka informacja, nie dekoracyjny eyebrow. */
+.v-field-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: color-mix(in oklab, currentColor 62%, transparent);
+}
+
+/* Przycisk Volty: etykieta i osobna komórka strzałki jak zacisk na listwie. Jeden język hovera na całej stronie:
+   komórka strzałki „załącza się” kolorem kontrastowym od lewej, a strzałka przechodzi przez nią i wraca z drugiej strony.
+   Te same ruchy mają linki tekstowe (kreska dociągana od lewej) i strzałki w wierszach usług. */
+.v-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 3.25rem;
+  border-radius: var(--ui-radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  max-width: 100%;
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+button.v-btn {
+  border: 0;
+  cursor: pointer;
+}
+button.v-btn--line { border: 1px solid color-mix(in oklab, currentColor 35%, transparent); }
+button.v-btn:disabled { opacity: 0.6; cursor: progress; }
+.v-btn__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  text-wrap: balance;
+}
+@media (min-width: 40rem) { .v-btn__label { white-space: nowrap; } }
+.v-btn__icon {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  overflow: hidden;
+  border-left: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+  border-radius: 0 var(--ui-radius-md) var(--ui-radius-md) 0;
+  transition: color 300ms ease 80ms;
+}
+.v-btn__icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--v-btn-wipe, var(--color-brand-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--v-ease);
+}
+.v-btn__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.v-btn:hover .v-btn__icon,
+.v-btn:focus-visible .v-btn__icon { color: var(--v-btn-wipe-ink, var(--color-brand-dark)); }
+.v-btn:hover .v-btn__icon::before,
+.v-btn:focus-visible .v-btn__icon::before { transform: none; }
+.v-btn:hover .v-btn__icon svg,
+.v-btn:focus-visible .v-btn__icon svg { animation: v-arrow-through 650ms var(--v-ease); }
+
+@keyframes v-arrow-through {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateX(160%); opacity: 0; }
+  41% { transform: translateX(-160%); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.v-btn:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 3px;
+}
+
+.v-btn--accent { --v-btn-wipe: var(--color-brand-dark); --v-btn-wipe-ink: var(--color-brand-accent); background: var(--color-brand-accent); color: var(--color-brand-dark); }
+.v-btn--accent:hover { background: color-mix(in oklab, var(--color-brand-accent) 86%, var(--color-brand-dark)); }
+.v-btn--ink { background: var(--color-brand-dark); color: var(--color-on-primary); }
+.v-btn--ink:hover { background: var(--color-brand-primary); }
+.v-btn--ink:focus-visible { outline-color: var(--color-brand-dark); }
+.v-btn--line {
+  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  color: inherit;
+}
+.v-btn--line:hover { border-color: currentColor; background: color-mix(in oklab, currentColor 7%, transparent); }
+
+/* Link tekstowy z tą samą strzałką co przyciski. Kreska leży tylko pod tekstem (szerokość minus strzałka i odstęp),
+   a na hoverze pełna kreska dociąga się od lewej po jaśniejszej. */
+.v-link {
+  --v-link-text: calc(100% - 1.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.3em;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
+    linear-gradient(color-mix(in oklab, currentColor 32%, transparent), color-mix(in oklab, currentColor 32%, transparent)) 0 100% / var(--v-link-text) 1px no-repeat;
+  transition: background-size 500ms var(--v-ease);
+}
+.v-link svg { width: 1rem; height: 1rem; }
+.v-link:hover,
+.v-link:focus-visible {
+  background-size: var(--v-link-text) 1px, var(--v-link-text) 1px;
+}
+.v-link:hover svg,
+.v-link:focus-visible svg { animation: v-arrow-through 650ms var(--v-ease); }
+
+/* Węzeł obwodu: punkt pomiarowy na linii siatki. */
+.v-node {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: var(--v-node-fill, transparent);
+}
+
+::selection {
+  background: var(--color-brand-accent);
+  color: var(--color-brand-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-btn, .v-btn__icon, .v-btn__icon::before, .v-link { transition: none; }
+  .v-btn__icon svg, .v-link svg { animation: none !important; }
+}

@@ -1,0 +1,103 @@
+---
+// Why: przy awarii ktoś nie czyta oferty, tylko szuka telefonu i wskazówki, co robić. Dlatego żółty pas stoi
+// zaraz pod hero: bezpieczeństwo, uczciwa informacja o czasie reakcji i duży numer w komórkach tej samej siatki.
+import VoltGlyph from '@components/ui/atoms/VoltGlyph.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+const { emergency, company } = getContent(getLocale(Astro));
+const phoneHref = `tel:${company.phone.replace(/\s/g, '')}`;
+---
+
+<section class="vsos v-tone-accent v-rails v-rails--cells" aria-labelledby="vsos-title">
+  <div class="ui-container vsos__grid grid grid-cols-[repeat(var(--v-cols),minmax(0,1fr))]">
+    <h2 id="vsos-title" class="vsos__title col-[1/-1] m-0 px-(--v-cell-pad) pt-7 pb-5 font-heading text-[clamp(2rem,1.5rem+1.8vw,3rem)] leading-[0.95] font-bold min-[64rem]:col-[1] min-[64rem]:self-center min-[64rem]:py-8">{emergency.title}</h2>
+    {emergency.items.map((item, index) => (
+      <div class="vsos__cell flex gap-3.5 px-(--v-cell-pad) pt-5 pb-6 min-[64rem]:py-8">
+        <span class="vsos__icon"><VoltGlyph name={index === 0 ? 'socket' : 'clock'} /></span>
+        <div>
+          <h3 class="vsos__cell-title">{item.title}</h3>
+          <p class="vsos__cell-text">{item.text}</p>
+        </div>
+      </div>
+    ))}
+    <div class="vsos__call col-[1/-1] grid gap-3.5 px-(--v-cell-pad) pt-5 pb-7 min-[64rem]:col-[4] min-[64rem]:content-center min-[64rem]:py-8">
+      <a href={phoneHref} class="vsos__phone">
+        <span class="v-field-label">{emergency.phoneLabel}</span>
+        <span class="vsos__number">
+          <VoltGlyph name="phone" />
+          {company.phone}
+        </span>
+      </a>
+      <a href={formatInternalLink(emergency.formCta.href)} class="v-link vsos__form justify-self-start text-[0.9375rem]">{emergency.formCta.label}<VoltGlyph name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .vsos__cell {
+    border-top: 1px solid var(--v-line);
+  }
+  .vsos__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid currentColor;
+    border-radius: var(--ui-radius-md);
+  }
+  .vsos__cell-title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .vsos__cell-text {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--color-brand-dark) 82%, transparent);
+  }
+  .vsos__call {
+    border-top: 1px solid var(--v-line);
+  }
+  .vsos__phone {
+    color: inherit;
+    text-decoration: none;
+  }
+  .vsos__phone .v-field-label { color: color-mix(in oklab, var(--color-brand-dark) 72%, transparent); }
+  .vsos__number {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 0.25rem + 2.2vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .vsos__number .v-glyph { width: 1.75rem; height: 1.75rem; transition: transform 350ms var(--v-ease); }
+  .vsos__phone:hover .vsos__number .v-glyph { transform: rotate(-10deg); }
+  .vsos__phone:hover .vsos__number { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+  @media (max-width: 47.99rem) {
+    .vsos__cell { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 64rem) {
+    .vsos__cell {
+      border-top: 0;
+    }
+    .vsos__call {
+      border-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vsos__number .v-glyph { transition: none; }
+  }
+</style>

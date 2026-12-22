@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Solar panels, energy storage and EV charging | Volta Instalacje",
+    "description": "Plan solar generation, battery storage and electric vehicle charging as one system. Explore the technical checks that shape a suitable installation."
+  },
+  "label": "Solar, storage and EV charging",
+  "tagline": "Generation, storage and charging in one plan",
+  "title": "Make your energy system work as a whole.",
+  "lead": "Solar panels, a home battery and an EV charger work best when the design reflects how the property uses energy. We start with your goals, existing installation and site conditions, then agree the next steps and scope.",
+  "sections": [
+    {
+      "heading": "Solar panels and system design",
+      "body": "We review electricity use, roof orientation and condition, shading, available connection capacity and the intended place for inverters and protection. The design sets out the proposed equipment, installation scope and the checks needed before connection. Expected output depends on the specific property and system; it should be calculated for the site rather than assumed from a standard package."
+    },
+    {
+      "heading": "Battery storage and EV charging",
+      "body": "A battery can help align generation and household use, while an EV charger adds a substantial new load. We review the electrical installation, available power, vehicle and charging needs, then plan compatible equipment, protection and cable routes. The scope can combine all three technologies or be completed in stages. Before work, we confirm equipment, responsibilities, timing and price."
+    },
+    {
+      "heading": "Common questions about funding and paperwork",
+      "body": "Short answers before the first call.",
+      "questions": [
+        {
+          "question": "How do you size a solar system?",
+          "answer": "We review usage, roof conditions, connection capacity and equipment location, then prepare a site-specific design."
+        },
+        {
+          "question": "Can a battery or EV charger be added later?",
+          "answer": "Yes, the system can be planned in stages if the installation and available power allow it."
+        },
+        {
+          "question": "What does a project cost and when can it start?",
+          "answer": "We confirm price and schedule after the site and equipment scope are reviewed."
+        },
+        {
+          "question": "Can a grant reduce the cost?",
+          "answer": "Mój Prąd and Czyste Powietrze can support eligible projects. Calls and rules change, so we check the current terms with you before the plan relies on a grant."
+        },
+        {
+          "question": "What paperwork will I receive?",
+          "answer": "We agree required connection, measurement and handover documents before work begins."
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-solar.webp",
+    "alt": "Solar panels installed on a residential roof"
+  },
+  "cta": {
+    "label": "Ask about solar",
+    "href": "/contact/"
+  }
+}

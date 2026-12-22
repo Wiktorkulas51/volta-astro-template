@@ -1,0 +1,22 @@
+{
+  "title": "Od planu do protokołu.",
+  "description": "Przed rozpoczęciem uzgadniamy zakres, termin i odpowiedzialność, a przy odbiorze przekazujemy dokumenty ustalone dla tych prac.",
+  "steps": [
+    {
+      "title": "Opowiedz, czego potrzebujesz",
+      "description": "Opisz rodzaj budynku, obecną instalację, urządzenia i oczekiwany efekt. Zadamy pytania, które pozwolą ustalić praktyczny zakres."
+    },
+    {
+      "title": "Sprawdzimy warunki i ustalimy plan",
+      "description": "Oceniamy instalację i ograniczenia, a następnie opisujemy prace, urządzenia, cenę i termin. Potwierdzamy kwalifikacje osoby wykonującej zadanie oraz wymagane pomiary i dokumenty."
+    },
+    {
+      "title": "Wykonamy prace i omówimy efekt",
+      "description": "Realizujemy uzgodniony zakres, wykonujemy przewidziane sprawdzenia i wyjaśniamy działanie systemu przy odbiorze. Protokół i warunki gwarancji przekazujemy zgodnie z ustaleniami."
+    }
+  ],
+  "finish": {
+    "title": "Protokół pomiarów",
+    "description": "Przy odbiorze dostajesz wyniki sprawdzeń i dokumenty, które uzgodniliśmy dla tego zakresu prac."
+  }
+}

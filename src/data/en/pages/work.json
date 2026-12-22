@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Projects | Volta Instalacje",
+    "description": "Selected Volta Instalacje projects: installations in homes and commercial units, solar, energy storage and EV charging."
+  },
+  "label": "Projects",
+  "tagline": "Our work",
+  "title": "Projects for homes, businesses and energy systems.",
+  "lead": "Selected work from Wrocław and the surrounding area: the property, the scope and the result.",
+  "sections": [
+    {
+      "heading": "Detached house, Wrocław Krzyki",
+      "body": "A new fuse board, separate circuits for the kitchen and laundry, and lighting matched to the stages of the renovation.",
+      "image": {
+        "src": "/images/volta/project-home.webp",
+        "alt": "Tidy fuse board in the hallway of a detached house"
+      }
+    },
+    {
+      "heading": "Commercial unit, Wrocław city centre",
+      "body": "Lighting, workstations and dedicated circuits for equipment in a compact commercial space.",
+      "image": {
+        "src": "/images/volta/project-business.webp",
+        "alt": "Electrical installation in a small commercial unit"
+      }
+    },
+    {
+      "heading": "House with solar, Oleśnica",
+      "body": "Solar generation, battery storage and an EV charger planned as one system for the building.",
+      "image": {
+        "src": "/images/volta/project-energy.webp",
+        "alt": "Solar panels, battery storage and an EV charger at a house"
+      }
+    }
+  ],
+  "heroImage": {
+    "src": "/images/volta/service-ev.webp",
+    "alt": "Electric car charger installed at a house"
+  },
+  "cta": {
+    "label": "Ask about your project",
+    "href": "/contact/"
+  }
+}

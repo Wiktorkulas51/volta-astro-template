@@ -1,0 +1,64 @@
+{
+  "title": "Recent work",
+  "description": "The property, the scope and what we left behind: a tidy board, labelled circuits and a test report.",
+  "link": {
+    "label": "All projects",
+    "href": "/work/"
+  },
+  "typeLabel": "Property",
+  "scopeLabel": "Scope",
+  "prevLabel": "Previous project",
+  "nextLabel": "Next project",
+  "items": [
+    {
+      "title": "New installation in a house",
+      "type": "Detached house, Wrocław Krzyki",
+      "scope": "Circuits, distribution board, measurements",
+      "image": {
+        "src": "/images/volta/project-home.webp",
+        "alt": "Tidy distribution board in a detached house",
+        "placeholder": "Closed distribution board in a bright home interior."
+      }
+    },
+    {
+      "title": "Shop after renovation",
+      "type": "Small business, Wrocław centre",
+      "scope": "Lighting, separate workstation circuits",
+      "image": {
+        "src": "/images/volta/project-business.webp",
+        "alt": "Small business premises with new lighting",
+        "placeholder": "Tidy premises with new lighting."
+      }
+    },
+    {
+      "title": "Solar with battery storage",
+      "type": "Detached house, Oleśnica",
+      "scope": "Sizing, installation, battery set-up",
+      "image": {
+        "src": "/images/volta/project-energy.webp",
+        "alt": "House with solar panels and battery storage",
+        "placeholder": "House with panels seen from the garden."
+      }
+    },
+    {
+      "title": "Home EV charger",
+      "type": "House with garage, Długołęka",
+      "scope": "Supply, protection, installation",
+      "image": {
+        "src": "/images/volta/service-ev.webp",
+        "alt": "Electric car charger next to a house",
+        "placeholder": "EV charger on the wall by the driveway."
+      }
+    },
+    {
+      "title": "Battery in the plant room",
+      "type": "Detached house, Kobierzyce",
+      "scope": "Installation, solar link-up, handover",
+      "image": {
+        "src": "/images/volta/service-storage.webp",
+        "alt": "Battery storage in a utility room",
+        "placeholder": "Battery storage in a clean utility room."
+      }
+    }
+  ]
+}

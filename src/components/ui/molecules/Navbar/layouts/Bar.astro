@@ -1,0 +1,464 @@
+---
+// Why: Volta ma pełnoszeroki ciemny pasek zamiast pigułki. Telefon pogotowia jest zawsze widoczny,
+// bo przy awarii to pierwsza rzecz, której ktoś szuka. Komórki paska dzielą te same cienkie linie co siatka strony,
+// a „Usługi” otwierają panel na całą szerokość z miniaturami w kolumnach siatki.
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import { routePath } from "@/i18n/routes";
+import Logo from "@components/ui/atoms/Logo.astro";
+import VoltGlyph from "@components/ui/atoms/VoltGlyph.astro";
+import LanguageSwitcher from "@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro";
+import MenuToggle from "@components/ui/molecules/Navbar/shared/MenuToggle.astro";
+import { formatInternalLink } from "@utils/url";
+
+const locale = getLocale(Astro);
+const homeHref = routePath("home", locale);
+const { header, services, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s/g, "")}`;
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+	href === homeHref ? currentPath === homeHref : currentPath.startsWith(formatInternalLink(href));
+
+// Pierwsza usługa z danym adresem jest najbardziej reprezentatywna dla grupy, więc to jej zdjęcie trafia do panelu.
+const serviceByHref = new Map<string, (typeof services.items)[number]>();
+for (const item of services.items) if (!serviceByHref.has(item.href)) serviceByHref.set(item.href, item);
+---
+
+<header data-site-header data-vbar class="vbar" transition:animate="none">
+	<div class="ui-container vbar__inner flex h-(--site-header-height) items-stretch">
+		<a href={homeHref} class="vbar__logo flex items-center pr-6 [color:inherit] no-underline">
+			<Logo variant="light" density="compact" />
+		</a>
+
+		<nav class="vbar__links relative ml-4 hidden items-stretch min-[64rem]:flex" aria-label={header.aria.navMain} data-vbar-links>
+			<span class="vbar__indicator" aria-hidden="true" data-vbar-indicator></span>
+			{header.items.map((item, index) => (
+				item.children?.length ? (
+					<div class="vbar__item static flex items-stretch" data-vbar-dropdown>
+						<a
+							href={formatInternalLink(item.href)}
+							class:list={["vbar__link", isActive(item.href) && "is-active"]}
+							aria-current={isActive(item.href) ? "page" : undefined}
+							data-vbar-link
+						>
+							{item.label}
+						</a>
+						<button
+							type="button"
+							class="vbar__caret"
+							aria-expanded="false"
+							aria-controls={`vbar-panel-${index}`}
+							aria-label={`${header.aria.menuExpand}: ${item.label}`}
+							data-vbar-toggle
+						>
+							<VoltGlyph name="caret" />
+						</button>
+						<div class="vbar__panel" id={`vbar-panel-${index}`} data-vbar-panel>
+							<div class="ui-container">
+								<ul class="vbar__panel-grid">
+									{item.children.map((child) => {
+										const service = serviceByHref.get(child.href);
+										return (
+											<li>
+												<a href={formatInternalLink(child.href)} class="vbar__service">
+													{service?.image?.src && (
+														<img src={service.image.src} alt="" width="320" height="200" loading="lazy" decoding="async" />
+													)}
+													<span class="vbar__service-title">{child.label}</span>
+													{service?.description && <span class="vbar__service-desc">{service.description}</span>}
+												</a>
+											</li>
+										);
+									})}
+									<li class="vbar__panel-all flex flex-col justify-between gap-6 p-5 pb-6">
+										<span class="vbar__service-desc">{services.description}</span>
+										<a href={formatInternalLink(item.href)} class="v-link">
+											{services.link.label}
+											<VoltGlyph name="arrow" />
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				) : (
+					<a
+						href={formatInternalLink(item.href)}
+						class:list={["vbar__link", isActive(item.href) && "is-active"]}
+						aria-current={isActive(item.href) ? "page" : undefined}
+						data-vbar-link
+					>
+						{item.label}
+					</a>
+				)
+			))}
+		</nav>
+
+		<div class="vbar__end ml-auto flex items-stretch">
+			<a href={phoneHref} class="vbar__sos" aria-label={`${header.emergency?.label ?? ""} ${company.phone}`}>
+				<span class="vbar__sos-icon"><VoltGlyph name="phone" /></span>
+				<span class="vbar__sos-text">
+					<span class="vbar__sos-label">{header.emergency?.label}</span>
+					<span class="vbar__sos-number">{company.phone}</span>
+				</span>
+			</a>
+			<div class="vbar__lang"><LanguageSwitcher variant="menu" /></div>
+			<a href={formatInternalLink(header.cta.href)} class="v-btn v-btn--accent vbar__cta">
+				<span class="v-btn__label">{header.cta.label}</span>
+				<span class="v-btn__icon"><VoltGlyph name="arrow" /></span>
+			</a>
+			<MenuToggle />
+		</div>
+	</div>
+</header>
+
+<script>
+	// Dlaczego: delegacja na document i ponowne wyszukiwanie elementów, żeby skrypt działał po podmianie strony
+	// przez View Transitions bez podwójnych słuchaczy.
+	const moveIndicator = (target: HTMLElement | null) => {
+		const links = document.querySelector<HTMLElement>("[data-vbar-links]");
+		const indicator = links?.querySelector<HTMLElement>("[data-vbar-indicator]");
+		if (!links || !indicator) return;
+		const fallback = links.querySelector<HTMLElement>(".vbar__link.is-active");
+		const link = target ?? fallback;
+		if (!link) {
+			indicator.classList.remove("is-visible");
+			return;
+		}
+		const linksBox = links.getBoundingClientRect();
+		const box = link.getBoundingClientRect();
+		indicator.style.setProperty("--bar-x", `${box.left - linksBox.left}px`);
+		indicator.style.setProperty("--bar-w", `${box.width}px`);
+		indicator.classList.add("is-visible");
+	};
+
+	const setDropdown = (dropdown: HTMLElement, open: boolean) => {
+		dropdown.classList.toggle("is-open", open);
+		dropdown.querySelector("[data-vbar-toggle]")?.setAttribute("aria-expanded", String(open));
+	};
+
+	const closeAll = (except?: HTMLElement) => {
+		document.querySelectorAll<HTMLElement>("[data-vbar-dropdown].is-open").forEach((dropdown) => {
+			if (dropdown !== except) setDropdown(dropdown, false);
+		});
+	};
+
+	let closeTimer: number | undefined;
+
+	document.addEventListener("pointerover", (event) => {
+		if ((event as PointerEvent).pointerType === "touch") return;
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-vbar-link]");
+		if (link) moveIndicator(link);
+		const dropdown = target.closest<HTMLElement>("[data-vbar-dropdown]");
+		if (dropdown) {
+			window.clearTimeout(closeTimer);
+			closeAll(dropdown);
+			setDropdown(dropdown, true);
+		}
+	});
+
+	document.addEventListener("pointerout", (event) => {
+		const target = event.target as HTMLElement;
+		const related = (event as PointerEvent).relatedTarget as HTMLElement | null;
+		const links = target.closest("[data-vbar-links]");
+		if (links && !links.contains(related)) moveIndicator(null);
+		const dropdown = target.closest<HTMLElement>("[data-vbar-dropdown]");
+		if (dropdown && !dropdown.contains(related)) {
+			// Krótka zwłoka wybacza ruch kursora z linku do panelu po przekątnej.
+			closeTimer = window.setTimeout(() => setDropdown(dropdown, false), 200);
+		}
+	});
+
+	document.addEventListener("focusin", (event) => {
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-vbar-link]");
+		if (link) moveIndicator(link);
+		if (!target.closest("[data-vbar-dropdown]")) closeAll();
+	});
+
+	document.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement;
+		const toggle = target.closest<HTMLElement>("[data-vbar-toggle]");
+		if (toggle) {
+			const dropdown = toggle.closest<HTMLElement>("[data-vbar-dropdown]");
+			// Kliknięcie myszą w panel otwarty najechaniem ma go zostawić otwartym, a nie zamknąć zaraz po otwarciu.
+			// Przełącza tylko klawiatura (detail 0) albo klik, gdy kursor nie stoi nad menu.
+			const pointerOver = event.detail > 0 && dropdown?.matches(":hover");
+			if (dropdown) setDropdown(dropdown, pointerOver ? true : !dropdown.classList.contains("is-open"));
+			return;
+		}
+		if (!target.closest("[data-vbar-dropdown]")) closeAll();
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const open = document.querySelector<HTMLElement>("[data-vbar-dropdown].is-open");
+		if (!open) return;
+		setDropdown(open, false);
+		open.querySelector<HTMLElement>("[data-vbar-toggle]")?.focus();
+	});
+
+	const init = () => moveIndicator(null);
+	document.addEventListener("astro:page-load", init);
+	window.addEventListener("resize", init);
+	init();
+</script>
+
+<style is:global>
+	:root:has([data-vbar]) {
+		--site-header-height: 4.5rem;
+	}
+
+	.vbar {
+		--v-line: var(--v-line-dark);
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 1000;
+		background: var(--color-brand-dark);
+		color: var(--color-on-primary);
+		border-bottom: 1px solid var(--v-line);
+	}
+
+	.vbar__link {
+		display: inline-flex;
+		align-items: center;
+		padding-inline: 1rem;
+		color: color-mix(in oklab, var(--color-on-primary) 72%, transparent);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color 200ms ease;
+	}
+	.vbar__item .vbar__link { padding-right: 0.25rem; }
+	.vbar__link:hover,
+	.vbar__link.is-active,
+	.vbar__item.is-open .vbar__link { color: var(--color-on-primary); }
+
+	/* Magic line: żółty przewód pod linkiem przesuwa się między pozycjami i wraca na aktywną stronę. */
+	.vbar__indicator {
+		position: absolute;
+		bottom: -1px;
+		left: 0;
+		height: 2px;
+		width: var(--bar-w, 0);
+		background: var(--color-brand-accent);
+		opacity: 0;
+		transform: translateX(var(--bar-x, 0));
+		transition: transform 450ms var(--v-ease), width 450ms var(--v-ease), opacity 200ms ease;
+		pointer-events: none;
+	}
+	.vbar__indicator.is-visible { opacity: 1; }
+
+	.vbar__caret {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		border: 0;
+		background: none;
+		color: color-mix(in oklab, var(--color-on-primary) 72%, transparent);
+		cursor: pointer;
+	}
+	.vbar__caret .v-glyph { width: 1rem; height: 1rem; transition: transform 300ms var(--v-ease); }
+	.vbar__item.is-open .vbar__caret .v-glyph { transform: rotate(180deg); }
+
+	.vbar__panel {
+		position: fixed;
+		top: var(--site-header-height);
+		left: 0;
+		right: 0;
+		background: var(--color-brand-dark);
+		border-top: 1px solid var(--v-line);
+		border-bottom: 1px solid var(--v-line);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-0.5rem);
+		transition: opacity 200ms ease, transform 350ms var(--v-ease), visibility 0s linear 350ms;
+	}
+	.vbar__item.is-open .vbar__panel {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: opacity 200ms ease, transform 350ms var(--v-ease), visibility 0s;
+	}
+
+	.vbar__panel-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-left: 1px solid var(--v-line);
+	}
+	.vbar__panel-grid > li { border-right: 1px solid var(--v-line); }
+
+	.vbar__service {
+		display: grid;
+		align-content: start;
+		gap: 0.5rem;
+		height: 100%;
+		padding: 1.25rem 1.25rem 1.5rem;
+		color: var(--color-on-primary);
+		text-decoration: none;
+		transition: background-color 250ms ease;
+	}
+	.vbar__service img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: var(--ui-radius-sm);
+		margin-bottom: 0.5rem;
+	}
+	.vbar__service-title {
+		font-family: var(--font-heading);
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.05;
+	}
+	.vbar__service-desc {
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: color-mix(in oklab, var(--color-on-primary) 66%, transparent);
+	}
+	.vbar__service:hover { background: color-mix(in oklab, var(--color-on-primary) 5%, transparent); }
+	.vbar__service:hover .vbar__service-title { color: var(--color-brand-accent); }
+
+	/* Czwarta kolumna panelu: krótki opis zakresu i przejście do wszystkich usług. Telefonu tu nie ma, bo stoi tuż obok w pasku. */
+
+	.vbar__sos {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding-inline: 1rem;
+		border-left: 1px solid var(--v-line);
+		color: var(--color-on-primary);
+		text-decoration: none;
+	}
+	/* Obrys jak ikony w pasku faktów. Żółte wypełnienie zostaje tylko na CTA, żeby prawa strona paska miała
+	   jeden akcent zamiast trzech żółtych bloków obok siebie. */
+	.vbar__sos-icon {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid color-mix(in oklab, var(--color-brand-accent) 55%, transparent);
+		border-radius: var(--ui-radius-md);
+		color: var(--color-brand-accent);
+		transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+	}
+	.vbar__sos-icon .v-glyph { transition: transform 450ms var(--v-ease); }
+	.vbar__sos:hover .vbar__sos-icon {
+		background: var(--color-brand-accent);
+		border-color: var(--color-brand-accent);
+		color: var(--color-brand-dark);
+	}
+	.vbar__sos:hover .vbar__sos-icon .v-glyph { transform: rotate(-12deg); }
+	.vbar__sos-text { display: none; }
+	.vbar__sos-label {
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.2;
+		color: color-mix(in oklab, var(--color-on-primary) 62%, transparent);
+	}
+	.vbar__sos-number {
+		display: block;
+		font-family: var(--font-heading);
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: 0.01em;
+	}
+	.vbar__sos-number { transition: color 250ms ease; }
+	.vbar__sos:hover .vbar__sos-number { color: var(--color-brand-accent); }
+
+	.vbar__lang {
+		display: none;
+		align-items: stretch;
+		border-inline: 1px solid var(--v-line);
+	}
+
+	/* Przełącznik języka jako komórka paska: kod bieżącego języka i lista wszystkich języków z konfiguracji,
+	   więc kolejny język nie rozpycha paska. Lista ma ton i linie paska zamiast białej karty. */
+	.vbar .lang-menu { display: flex; }
+	.vbar .lang-menu__toggle {
+		min-height: 0;
+		padding-inline: 1rem;
+		border-radius: 0;
+		color: color-mix(in oklab, var(--color-on-primary) 78%, transparent);
+		font-size: 0.8125rem;
+		letter-spacing: 0.04em;
+	}
+	.vbar .lang-menu__toggle:hover,
+	.vbar .lang-menu.is-open .lang-menu__toggle {
+		background: color-mix(in oklab, var(--color-on-primary) 6%, transparent);
+		color: var(--color-on-primary);
+	}
+	.vbar .lang-menu__toggle:focus-visible { outline: 2px solid var(--color-brand-accent); outline-offset: -2px; }
+	.vbar .lang-menu__globe { color: var(--color-brand-accent); }
+	.vbar .lang-menu__list {
+		top: calc(100% + 1px);
+		right: -1px;
+		min-width: 13rem;
+		padding: 0.375rem;
+		border: 1px solid var(--v-line);
+		border-radius: 0 0 var(--ui-radius-md) var(--ui-radius-md);
+		background: var(--color-brand-dark);
+		box-shadow: 0 1.5rem 2.5rem -1.25rem color-mix(in oklab, var(--color-brand-dark) 80%, transparent);
+	}
+	.vbar .lang-menu__option {
+		color: color-mix(in oklab, var(--color-on-primary) 82%, transparent);
+		border-radius: var(--ui-radius-sm);
+	}
+	.vbar .lang-menu__option:hover,
+	.vbar .lang-menu__option:focus-visible {
+		background: color-mix(in oklab, var(--color-on-primary) 7%, transparent);
+		color: var(--color-on-primary);
+	}
+	.vbar .lang-menu__code {
+		border: 1px solid var(--v-line);
+		background: none;
+	}
+	.vbar .lang-menu__option.is-current { color: var(--color-on-primary); }
+	.vbar .lang-menu__option.is-current .lang-menu__code {
+		border-color: var(--color-brand-accent);
+		background: var(--color-brand-accent);
+		color: var(--color-brand-dark);
+	}
+	.vbar .lang-menu__check { stroke: var(--color-brand-accent); }
+
+	/* Podwójna klasa, bo .v-btn z volta.css ładuje się później i ustawia display. */
+	.vbar .vbar__cta {
+		display: none;
+		align-self: center;
+		min-height: 2.75rem;
+		margin-left: 1rem;
+	}
+	.vbar .vbar__cta .v-btn__label { padding-inline: 1.125rem; }
+	.vbar .vbar__cta .v-btn__icon { width: 2.75rem; }
+
+	.vbar .ui-nav-menu-toggle {
+		align-self: center;
+		margin-left: 0.75rem;
+		color: var(--color-on-primary);
+	}
+
+	@media (min-width: 40rem) {
+		.vbar__sos-text { display: block; }
+	}
+
+	@media (min-width: 64rem) {
+		.vbar__lang { display: flex; }
+		.vbar .vbar__cta { display: inline-flex; }
+	}
+
+	@media (min-width: 64rem) and (max-width: 79.99rem) {
+		.vbar__sos-text { display: none; }
+		.vbar__link { padding-inline: 0.75rem; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.vbar__indicator, .vbar__panel, .vbar__caret .v-glyph, .vbar__sos-icon, .vbar__sos-icon .v-glyph, .vbar__sos-number { transition: none; }
+	}
+</style>
