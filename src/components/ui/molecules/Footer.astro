@@ -49,7 +49,7 @@ const phoneHref = `tel:${company.phone.replace(/\s/g, "")}`;
 					<li><a href={formatInternalLink(link.href)}>{link.label}</a></li>
 				))}
 				{footer.attribution?.href && (
-					<li class="text-[0.8125rem] text-on-primary/58">{footer.attribution.prefix} <a href={footer.attribution.href} target="_blank" rel="noopener">{footer.attribution.linkLabel}</a></li>
+					<li><span class="text-[0.8125rem] text-on-primary/58">{footer.attribution.prefix}</span> <a href={footer.attribution.href} target="_blank" rel="noopener">{footer.attribution.linkLabel}</a></li>
 				)}
 			</ul>
 		</div>
